@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The evidence behind every rule</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<p class="nav"><a href="index.html">Home</a></p>
+<h1>The evidence behind every rule</h1>
+<p>Every rule the music follows, from the rules in spec 0.60.0: 427 rules under 172 links, and the 62 pieces of research they rest on. A rule with no study behind it says so: it is our own design choice, with the reason.</p>
+<p>Generated from the spec and its evidence file by <code>qc/evidence-map.R</code>. Nothing is left out: the findings that were tested and not supported, and the entries not yet checked against their source, are here too, marked as such.</p>
+<h2 id="grades">Grades</h2>
+<ul class="grades">
+<li><span class="badge grade-A">A</span> Grade A: a meta-analysis or a replicated finding (5)</li>
+<li><span class="badge grade-B">B</span> Grade B: one or a few studies (24)</li>
+<li><span class="badge grade-C">C</span> Grade C: weak or indirect evidence (29)</li>
+<li><span class="badge grade-X">X</span> Grade X: tested and not supported, so it is left out (4)</li>
+</ul>
+<p>Checked against the source: 47. Partly checked: 9. Not yet checked: 6.</p>
+<h2 id="rules">The rules, station by station</h2>
+<h3 id="rules-all">Every station: the shared sound and its instruments</h3>
+<div class="table"><table>
+<thead><tr><th>Rule</th><th>Rules covered</th><th>Evidence</th><th>Design choice: why</th></tr></thead>
+<tbody>
+<tr><td><code>global.album.crossfade_curve</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>no level jump at a join, and no over (P-21, equal power approved by Frederik on 8 Dec 2026, with his criteria: on the Read joins a true peak at or below -1 dBTP and a dip under 4 dB). With no fade added (0.17.0-0.22.0, P-2) the incoming opening summed at full level with the outgoing ring, and Read&#39;s joins peaked at +0.2 dBTP, which clips on a phone. Fading both pieces (0.9.0-0.16.0) faded the outgoing piece twice and dipped about 10 dB. Fading in only the incoming piece, as the power complement of the outgoing master&#39;s own end fade, measured on v05: Read 1-9 joins at -1.5 dBTP (the masters&#39; own peak) with a dip of at most 1.9 dB in the overlap (1.7 with no fade), the app&#39;s Read loop the same; Work&#39;s at -1.8 dBTP with dips up to 7.7 dB (5.9 with no fade; Work&#39;s own quiet spans: median 5.7, p90 7.1); Night Café&#39;s loop at -1.5 dBTP with dips up to 9.0 dB (its own: median 7.4, p90 9.3) (research/p21-joins.md). Our reading of E18; the curve and the criteria are ours</td></tr>
+<tr><td><code>global.album.crossfade_s</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>pieces flow into each other with no silence and restart between them (our reading of E18, as gapless). 3 s, the whole ring of album masters, is ours (0.17.0, P-2 approved by Frederik on 8 Dec 2026; 2 s before)</td></tr>
+<tr><td><code>global.album.gapless</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>no silence and restart between pieces; treating a restart as a sudden sound is our reading of E18</td></tr>
+<tr><td><code>global.album.master_timeline</code></td><td>4</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>album-ready masters: no lead silence and a short ring-out instead of the demo export&#39;s 0.5 s lead and 6 s tail, so pieces sit about 2 s apart instead of 6 (Frederik&#39;s queue, 7 Dec 2026). The 3 s ring and fade and the silence limits are ours</td></tr>
+<tr><td><code>global.album.master_timeline.end_fade_s</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>M4 (Frederik, 9 Dec 2026; P-22 option (a), round 6 task 3, research/joins-v06.md): the end fade starts 1 s before the ring, so the outgoing piece is already lower when the incoming one starts, and the join&#39;s dip evens out: Work&#39;s deepest 7.7 -&gt; 7.2 dB and Night Café&#39;s 9.0 -&gt; 7.2 dB, level with the music&#39;s own quiet moments (Work p90 7.1), Read 1.9 -&gt; 2.1 dB (far inside P-21&#39;s 4 dB). True peaks -1.4 to -1.8 dBTP. No level jump at a join (E18, E04); the 4 s is ours</td></tr>
+<tr><td><code>global.album.master_timeline.first_bed_attack_s</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>part of P-2 (Frederik, 8 Dec 2026): on album masters the bed under the first chord comes in over 0.3 s instead of 2.5 s, so at a join it is there under the incoming piece&#39;s first notes while the outgoing ring fades, instead of rising from silence. It does not enter suddenly: at a join the outgoing bed is still sounding, and at the start of a file it comes in with the first note. 0.3 s is ours; attack_s (2-4 s) still holds for every other bed onset</td></tr>
+<tr><td><code>global.album.one_key_area</code></td><td>1</td><td></td><td>albums flow from piece to piece. E04 is about sound changing from moment to moment, so it doesn&#39;t reach key changes minutes apart</td></tr>
+<tr><td><code>global.album.pieces_per_album</code></td><td>1</td><td></td><td>catalog structure, as in the web demo</td></tr>
+<tr><td><code>global.album.playlist_order</code></td><td>1</td><td></td><td>decision 5: each station is a fixed, seeded playlist; the order is the set&#39;s</td></tr>
+<tr><td><code>global.album.playlist_order_variants.flow</code></td><td>2</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>round 8 task 10: a key change at a join is a change the listener did not expect (our reading of E18); the order keeps the largest key step as small as the station&#39;s keys allow, with the same pieces. Key steps as the measure, the circle of fifths and the up-and-back tour are ours; a trial until it is heard</td></tr>
+<tr><td><code>global.banned_features</code></td><td>1</td><td><a href="#X02" class="grade-X">X02 (X)</a>, <a href="#X03" class="grade-X">X03 (X)</a>, <a href="#E01" class="grade-A">E01 (A)</a></td><td>binaural entrainment and 432 Hz/solfeggio are not supported (X02, X03); spoken guidance is speech (E01). Small studies report behavioural effects of binaural beats (see X02), so leaving them out is also our choice</td></tr>
+<tr><td><code>global.longform</code></td><td>2</td><td></td><td>round 17 task 4: an hour of a station for YouTube (decision 6, M5), in the order the station plays (decision 5; Night Café in round 8&#39;s flow order). 60 minutes, whole pieces, is a format choice</td></tr>
+<tr><td><code>global.longform.unwind</code></td><td>3</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>Unwind&#39;s sessions are 5 and 10 minutes, each with its own start and end; a 30 s quiet gap keeps them apart as sessions, and a 24 s fade-in, even in dB from -40 dB, keeps each start out of the silence from being a sudden sound (our reading of E18; a linear 8 s fade gave four, a 16 s one left 0.3 dB to the gate). The gap, the fade and the long-short alternation are ours</td></tr>
+<tr><td><code>global.master</code></td><td>5</td><td></td><td>delivery standard, not a research claim: every track at the same loudness, with headroom for AAC encoding, on every outlet (decision 6)</td></tr>
+<tr><td><code>global.master.compressor</code></td><td>6</td><td><a href="#E12" class="grade-B">E12 (B)</a>, <a href="#E13" class="grade-B">E13 (B)</a></td><td>the web demo&#39;s master-bus compressor, moved from code to the spec in 0.49.0 with the same values. It holds peaks so every track can sit at -16 LUFS under the true-peak ceiling; steady loudness serves E12/E13 (B). Every number is the demo&#39;s</td></tr>
+<tr><td><code>global.tone</code></td><td>2</td><td><a href="#E35" class="grade-C">E35 (C)</a></td><td>soft, dark sound (decision 9). E35 (C, round 8 task 4): brighter isolated tones are rated higher in energy and tension arousal; a stretch to background piano, and nothing ties brightness to distraction. The amounts are ours</td></tr>
+<tr><td><code>global.vocals</code></td><td>1</td><td><a href="#E01" class="grade-A">E01 (A)</a>, <a href="#E02" class="grade-B">E02 (B)</a>, <a href="#E03" class="grade-B">E03 (B)</a></td><td></td></tr>
+<tr><td><code>instruments.ambient_bed</code></td><td>4</td><td></td><td>sound direction v0.2 (decision 9): a quiet pad or drone under the piano</td></tr>
+<tr><td><code>instruments.ambient_bed.attack_s</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>slow attacks so the bed never enters suddenly; 2-4 s is ours</td></tr>
+<tr><td><code>instruments.ambient_bed.chord_crossfade_s</code></td><td>1</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>a steady bed: the demo&#39;s bed dipped about 7 dB at every chord change, a level change every 16 s that the piano gaps expose. Crossfading (equal power for changing notes, held notes held) keeps it within 1 dB; 3 s is ours, chosen to sit inside attack_s and release_s</td></tr>
+<tr><td><code>instruments.layers_optional.cafe_room</code></td><td>4</td><td></td><td>room tone only, quieter than the music; the level range is ours. E16 does not cover it: its moderate noise was reportedly multi-talker, which we leave out</td></tr>
+<tr><td><code>instruments.layers_optional.cafe_room.default</code></td><td>1</td><td></td><td>the café layer belongs to Night Café only</td></tr>
+<tr><td><code>instruments.layers_optional.cafe_room.transients</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td></td></tr>
+<tr><td><code>instruments.layers_optional.cafe_room.voices</code></td><td>1</td><td><a href="#E01" class="grade-A">E01 (A)</a>, <a href="#E02" class="grade-B">E02 (B)</a>, <a href="#E03" class="grade-B">E03 (B)</a></td><td></td></tr>
+<tr><td><code>instruments.layers_optional.distant_waves</code></td><td>6</td><td><a href="#E08" class="grade-C">E08 (C)</a>, <a href="#E09" class="grade-C">E09 (C)</a></td><td>water and nature sounds helped recovery after a stressor; waves on for Unwind only, and the sound itself, are ours</td></tr>
+<tr><td><code>instruments.layers_optional.rain</code></td><td>6</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>atmosphere, our choice (decision 7), held to the steadiness rules: a steady wash with no separate events (E04, E18). No recovery or stress claim: the nature-sound studies (E08, E09) are graded C. Band, level, drift and loop length are ours</td></tr>
+<tr><td><code>instruments.layers_optional.rain.character</code></td><td>1</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td></td></tr>
+<tr><td><code>instruments.layers_optional.rain.default</code></td><td>4</td><td></td><td>off except Night Café: rain was off in every demo session (listening log)</td></tr>
+<tr><td><code>instruments.layers_optional.rain.steadiness</code></td><td>8</td><td><a href="#E04" class="grade-B">E04 (B)</a></td><td>the 1.3 dB and 3 dB limits are ours; so is how they are measured (frames, the steady-twin reference, the band-edge check and its 12 dB), accepted by Frederik on 6 Dec 2026</td></tr>
+<tr><td><code>instruments.layers_optional.speech_mask</code></td><td>3</td><td><a href="#E02" class="grade-B">E02 (B)</a></td><td>pink noise shaped to the speech band, off by default; band and level are ours</td></tr>
+<tr><td><code>instruments.lead_piano</code></td><td>5</td><td></td><td>sound direction v0.2 (decision 9): a soft, close sampled piano; the demo&#39;s synth piano was the main weakness (listening log)</td></tr>
+<tr><td><code>instruments.lead_piano.pedal_noise</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td></td></tr>
+<tr><td><code>instruments.lead_piano.source_now</code></td><td>1</td><td></td><td>what is licensed and available now (catalog/licences.md)</td></tr>
+<tr><td><code>instruments.lead_piano.source_release</code></td><td>1</td><td></td><td>licence-checked library for release (open decision 3)</td></tr>
+<tr><td><code>instruments.lead_piano.stereo_width</code></td><td>1</td><td></td><td>P-19 (round 5): phones and single speakers play (L + R) / 2, and the Salamander&#39;s spaced pair loses 3.4-3.6 dB folded down. 1 keeps today&#39;s sound; narrowing is a trial (variant narrow) until Frederik has heard it. Ours</td></tr>
+</tbody></table></div>
+<h3 id="rules-modes-work">Work</h3>
+<div class="table"><table>
+<thead><tr><th>Rule</th><th>Rules covered</th><th>Evidence</th><th>Design choice: why</th></tr></thead>
+<tbody>
+<tr><td><code>modes.work.bed_level_db_below_piano</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>the even blend: Frederik&#39;s preference on 7 Dec 2026 (even blend better on 3 of 4 Work pieces, same on 1, piano-forward never), and the bed-12 trials: LRA 0.1-0.4 LU lower and sudden sounds 4 to 0 on the four v0.3 Work pieces. A louder bed carries the gaps between notes (E18, direction only); 10-14 dB is ours</td></tr>
+<tr><td><code>modes.work.build_up_db_max_per_8_bars</code></td><td>1</td><td><a href="#E14" class="grade-B">E14 (B)</a></td><td>3 dB per 8 bars is ours</td></tr>
+<tr><td><code>modes.work.harmony</code></td><td>2</td><td></td><td>harmonic colour and pace for Work, ours</td></tr>
+<tr><td><code>modes.work.harmony.first_chord</code></td><td>1</td><td></td><td>every Work piece opens on I (P-10, approved by Frederik on 8 Dec 2026): Work 1 (150624), the only rated piece that opened away from home (on II sus2), was liked least (2 against 4). One rating is thin evidence; the rule is ours, a lead to judge by ear</td></tr>
+<tr><td><code>modes.work.harmony.minor_chords</code></td><td>2</td><td><a href="#E10" class="grade-B">E10 (B)</a>, <a href="#E11" class="grade-C">E11 (C)</a></td><td>the cap of 25% of bars is ours</td></tr>
+<tr><td><code>modes.work.harmony.scales</code></td><td>1</td><td><a href="#E10" class="grade-B">E10 (B)</a>, <a href="#E11" class="grade-C">E11 (C)</a></td><td>major modes only; Ionian and Lydian are ours</td></tr>
+<tr><td><code>modes.work.harmony.unchanged_harmony_bars_max</code></td><td>1</td><td></td><td>8 bars on one chord at most, so the harmony keeps moving; ours (Frederik, 6 Dec 2026: chord_length_bars stays per written chord)</td></tr>
+<tr><td><code>modes.work.job</code></td><td>1</td><td><a href="#E10" class="grade-B">E10 (B)</a>, <a href="#E02" class="grade-B">E02 (B)</a>, <a href="#X01" class="grade-X">X01 (X)</a></td><td>an aim, not a claim: background music has no overall benefit on performance (X01)</td></tr>
+<tr><td><code>modes.work.lra_lu_max</code></td><td>1</td><td><a href="#E14" class="grade-B">E14 (B)</a></td><td>no crescendos and a small loudness range; 4 LU is ours</td></tr>
+<tr><td><code>modes.work.meter</code></td><td>1</td><td></td><td>Peaceful Piano has many pieces in 3/4 (research/reference-profile.md, queue round 5 task 5); 4/4 stays the default until Frederik has heard the A/B (group meter). Ours</td></tr>
+<tr><td><code>modes.work.notes_per_second_max</code></td><td>1</td><td><a href="#E04" class="grade-B">E04 (B)</a></td><td>fewer note changes means less changing-state sound (E04, direction only); 2.0 per second is ours</td></tr>
+<tr><td><code>modes.work.piano</code></td><td>3</td><td></td><td>playing style for Work, ours: sound direction v0.3 (decision 9, Frederik 7 Dec 2026) asks for gentle real melodies. A melody is a changing-state sound (E04) and may pull attention more than drifting motifs: untested, so it is on the pilot list (C2 in research/pilot-candidates.md)</td></tr>
+<tr><td><code>modes.work.piano.melody_above_left_hand_min_semitones</code></td><td>1</td><td></td><td>a piano has one hammer per key: a melody note on a held left-hand key is lost (perform() plays one strike), and one a semitone or two above it blurs into it. A minor third keeps the tune clear of the accompaniment; ours</td></tr>
+<tr><td><code>modes.work.piano.phrase_end</code></td><td>2</td><td></td><td>phrases mostly come to rest on the chord&#39;s 3rd or 5th and sometimes float on its colour tone, and the piece closes on the tonic&#39;s 3rd or 5th, so it settles without a dominant-to-tonic cadence (decision 9: no V-I). The 70/30 split is ours, to judge by ear</td></tr>
+<tr><td><code>modes.work.piece_length_s</code></td><td>1</td><td></td><td>catalog length, ours</td></tr>
+<tr><td><code>modes.work.piece_tempo_bpm</code></td><td>1</td><td><a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>0.60.0 (M98): Frederik preferred Work with a tempo per piece, blind, on 27 Dec 2026 (every clip rated 5, so mildly). Variety from piece to piece is taste, no claim. Each piece keeps one steady tempo: E04 found that a melody changing tempo as it played disrupted recall more, and did not test changes between pieces, minutes apart. E13 gives only the direction (slower, less arousal). The five tempi, all inside tempo_bpm, and which piece gets which are ours</td></tr>
+<tr><td><code>modes.work.piece_tempo_neighbour_step_min_bpm</code></td><td>1</td><td></td><td>0.60.0 (M98): so that a piece differs in tempo from the one before it, as in the clip he preferred; 4 BPM is ours</td></tr>
+<tr><td><code>modes.work.tempo_bpm</code></td><td>1</td><td><a href="#E12" class="grade-B">E12 (B)</a>, <a href="#E13" class="grade-B">E13 (B)</a></td><td>70-84 BPM is ours: E12 found harm only from fast (150 BPM) and loud music, E13 that faster tempo raised arousal; but E10 found fast (130 BPM) music better than slow for recall. On the pilot list: ~80 vs ~120 BPM, same mood (research/pilot-candidates.md)</td></tr>
+</tbody></table></div>
+<h3 id="rules-modes-read">Read</h3>
+<div class="table"><table>
+<thead><tr><th>Rule</th><th>Rules covered</th><th>Evidence</th><th>Design choice: why</th></tr></thead>
+<tbody>
+<tr><td><code>modes.read.bed_level_db_below_piano</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>the bed carries the gaps between isolated notes so no note jumps out of near-silence (E18); the range is ours: at 9 dB no note jumped 15 dB or more and notes stayed a median 12 dB above the bed (piece 150624, 4 Dec 2026). 0.55.0 (M73 (a), Frederik, 13 Dec 2026): widened from [8, 10] to [7, 10] so a trial can bring the bed closer</td></tr>
+<tr><td><code>modes.read.bed_rendered_db_below_piano</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>0.55.0 (M73 (a)): the catalog&#39;s Read stays at 9 dB, the middle of the old [8, 10], where it has been since 0.4.0; the wider range is for trials (variants.read_blend). The level is ours</td></tr>
+<tr><td><code>modes.read.harmony</code></td><td>1</td><td></td><td>harmony for Read, from the web demo</td></tr>
+<tr><td><code>modes.read.harmony.chords_per_piece</code></td><td>1</td><td><a href="#E04" class="grade-B">E04 (B)</a></td><td>one or two chords so the sound barely changes (E04, direction only); the number is ours</td></tr>
+<tr><td><code>modes.read.harmony.scales</code></td><td>1</td><td><a href="#E11" class="grade-C">E11 (C)</a></td><td>major modes only; Ionian and Lydian are ours</td></tr>
+<tr><td><code>modes.read.job</code></td><td>1</td><td><a href="#E01" class="grade-A">E01 (A)</a>, <a href="#X01" class="grade-X">X01 (X)</a></td><td></td></tr>
+<tr><td><code>modes.read.lra_lu_max</code></td><td>1</td><td><a href="#E14" class="grade-B">E14 (B)</a></td><td>no crescendos and a small loudness range. 6 LU is ours (Frederik, 8 Dec 2026; 3 LU before, never met): Read is his favourite station, rated 4 and 5 on 7 Dec 2026 at 5.3-5.4 LU with no sudden sounds, and nothing tried brought it under 4.2 LU (research/status-music-queue.md, P-13)</td></tr>
+<tr><td><code>modes.read.notes_per_second_max</code></td><td>1</td><td><a href="#E04" class="grade-B">E04 (B)</a></td><td>fewer note changes means less changing-state sound (E04, direction only); 1.0 per second is ours</td></tr>
+<tr><td><code>modes.read.piano</code></td><td>2</td><td></td><td>isolated chord tones and no melody line to follow: our reading of E01 and E04, not tested directly</td></tr>
+<tr><td><code>modes.read.piece_length_s</code></td><td>1</td><td></td><td>catalog length, ours</td></tr>
+<tr><td><code>modes.read.tempo_bpm</code></td><td>1</td><td><a href="#E12" class="grade-B">E12 (B)</a>, <a href="#E13" class="grade-B">E13 (B)</a></td><td>50-70 BPM is ours; the demo&#39;s 60 BPM Read was rated fine (listening log)</td></tr>
+</tbody></table></div>
+<h3 id="rules-modes-unwind">Unwind</h3>
+<div class="table"><table>
+<thead><tr><th>Rule</th><th>Rules covered</th><th>Evidence</th><th>Design choice: why</th></tr></thead>
+<tbody>
+<tr><td><code>modes.unwind.bed_level_db_below_piano</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>the even blend: Frederik rated it the same as piano-forward on 7 Dec 2026, and the bed-12 trial took the session&#39;s sudden sounds from 37 to 1 (largest jump 18.0 to 15.2 dB) and LRA from 5.5 to 5.1 LU. A louder bed carries the gaps between notes (E18, direction only); 10-14 dB is ours</td></tr>
+<tr><td><code>modes.unwind.bed_rendered_db_below_piano</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>M10 (Frederik, 9 Dec 2026; P-28): the near end of [10, 14], 0.1 dB inside it. At the middle (12 dB) an in-breath entering at the breath swell&#39;s trough could jump 15 dB over the bed, and 11 of 16 sessions failed the sudden-sound gate; at 10 dB all 16 pass, at 5 and 10 minutes (round 7 task 1b). A closer bed fills the gaps between notes (E18, direction only); the level is ours</td></tr>
+<tr><td><code>modes.unwind.breath_cycle_s</code></td><td>2</td><td><a href="#E15" class="grade-A">E15 (A)</a></td><td></td></tr>
+<tr><td><code>modes.unwind.dynamics</code></td><td>3</td><td><a href="#E19" class="grade-C">E19 (C)</a>, <a href="#E20" class="grade-C">E20 (C)</a></td><td>swells on a 10 s breath cycle (E19, E20, both C); 2 dB, -5 dB over the session and a 20 s final fade are ours</td></tr>
+<tr><td><code>modes.unwind.harmony</code></td><td>4</td><td><a href="#E11" class="grade-C">E11 (C)</a></td><td>major, with a capped share of minor chords; the numbers are ours</td></tr>
+<tr><td><code>modes.unwind.job</code></td><td>1</td><td><a href="#E05" class="grade-A">E05 (A)</a>, <a href="#E06" class="grade-A">E06 (A)</a>, <a href="#E07" class="grade-C">E07 (C)</a>, <a href="#E15" class="grade-A">E15 (A)</a></td><td>an aim, not a claim: music reduced stress mostly in patients (E05) but not clearly in healthy people (E06); the breathing pacer (E15) is the best-supported part</td></tr>
+<tr><td><code>modes.unwind.lra_lu_max</code></td><td>1</td><td><a href="#E14" class="grade-B">E14 (B)</a></td><td>room for the breath swells and the session fade; 6 LU is ours</td></tr>
+<tr><td><code>modes.unwind.notes_per_second_max</code></td><td>1</td><td></td><td>sparse, as Read; ours</td></tr>
+<tr><td><code>modes.unwind.piano</code></td><td>1</td><td><a href="#E19" class="grade-C">E19 (C)</a></td><td>phrases follow the breathing pacer; music alone slowed breathing in one small study (E19), not to 6 a minute</td></tr>
+<tr><td><code>modes.unwind.session_min</code></td><td>1</td><td></td><td>a short break that fits a working day; 30 minutes (M92, Frederik, 21 Dec 2026) for a longer rest, ours</td></tr>
+<tr><td><code>modes.unwind.tempo_bpm</code></td><td>2</td><td><a href="#E13" class="grade-B">E13 (B)</a></td><td>slower tempo, lower arousal (E13); 60 falling to 50 BPM is ours</td></tr>
+</tbody></table></div>
+<h3 id="rules-modes-night-cafe">Night Café</h3>
+<div class="table"><table>
+<thead><tr><th>Rule</th><th>Rules covered</th><th>Evidence</th><th>Design choice: why</th></tr></thead>
+<tbody>
+<tr><td><code>modes.night_cafe.bed</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>M3 (Frederik, 9 Dec 2026; P-20 option (a)): a pad under the trio so the music passes on its own, without leaning on the listener&#39;s rain slider. Without rain, bass notes entering as the piano and brushes thinned out jumped 15 dB or more (E18, E04: no sudden sounds); with the pad 12.1 dB below the piano all 8 pieces pass with none (round 7 task 2). The voicings are the composer&#39;s; the pad sound is Work&#39;s. 0.13.0-0.27.1: no pad, the room tone and the rain filling the space; ours</td></tr>
+<tr><td><code>modes.night_cafe.bed_rendered_db_below_piano</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>M3: ambient_bed.level_db_below_piano&#39;s near end, 0.1 dB inside it (at exactly 12, QC measured 11.96 on some pieces and failed them on the range, not the sound; round 7). A closer pad fills more of the gaps (E18, direction only); ours</td></tr>
+<tr><td><code>modes.night_cafe.ensemble</code></td><td>2</td><td></td><td>jazz trio sound, ours (M1b)</td></tr>
+<tr><td><code>modes.night_cafe.ensemble.brushes</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>no fills or crashes (E18); the brush sound is ours</td></tr>
+<tr><td><code>modes.night_cafe.ensemble.excluded</code></td><td>1</td><td><a href="#E01" class="grade-A">E01 (A)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>vocals (E01) and drum fills (E18) out; leaving out a horn lead is ours</td></tr>
+<tr><td><code>modes.night_cafe.feel</code></td><td>1</td><td></td><td>slow jazz ballad style, ours (M1b)</td></tr>
+<tr><td><code>modes.night_cafe.form</code></td><td>6</td><td><a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>the 32-bar AABA song form of a jazz ballad, played twice with a short tag on I, so a piece fits piece_length_s; ours (M1b). 0.25.0: AABA or ABAC, a 4-bar piano intro and a held tag, for variety between pieces in the coffee-house tradition (research/reference-profile.md, queue round 6 task 6b); ours. 0.57.0 (M88 (a), Frederik 19 Dec 2026): the tag comped on beats 1 and 3, not held, as variant nc_tag_comped (P-31): pieces that all end quieter than they start step up in level at every join, more than the music&#39;s own 10-s changes. Steady loudness keeps arousal steady (E13), and a change against a steady background draws attention (E18). Restriking the tag&#39;s chord as the intro comps is ours</td></tr>
+<tr><td><code>modes.night_cafe.harmony</code></td><td>3</td><td></td><td>jazz ballad harmony, ours (M1b)</td></tr>
+<tr><td><code>modes.night_cafe.harmony.dominants</code></td><td>3</td><td></td><td>Night Café allows the ii-V-I cadence that the dreamy stations avoid (decision 9 covers Work, Read and Unwind), but only soft dominants (7sus4, 13) that resolve down a fifth: no altered or b9 tension. Atmosphere station (decision 1, E16 grade C); ours</td></tr>
+<tr><td><code>modes.night_cafe.harmony.minor_chords</code></td><td>2</td><td></td><td>Night Café&#39;s own cap: ii-V-I harmony is rich in minor chords (ii, iii, vi), so half the bars at most; not Work&#39;s 25%. Atmosphere station (decision 1, E16 grade C); the number is ours</td></tr>
+<tr><td><code>modes.night_cafe.job</code></td><td>1</td><td><a href="#E16" class="grade-C">E16 (C)</a>, <a href="#E01" class="grade-A">E01 (A)</a></td><td>an atmosphere station, our design choice (decision 1), shown in the app with its weak evidence (C): creative work from E16 (C, and its noise had voices); not for reading from E01</td></tr>
+<tr><td><code>modes.night_cafe.keys</code></td><td>1</td><td></td><td>the flat major keys jazz ballads favour (queue task 6); ours. An atmosphere station (decision 1), whose own evidence is E16, grade C</td></tr>
+<tr><td><code>modes.night_cafe.lra_lu_max</code></td><td>1</td><td><a href="#E14" class="grade-B">E14 (B)</a></td><td>a small loudness range; 5 LU is ours</td></tr>
+<tr><td><code>modes.night_cafe.notes_per_second_max</code></td><td>1</td><td></td><td>busier than Read for creative work, ours</td></tr>
+<tr><td><code>modes.night_cafe.piano</code></td><td>6</td><td></td><td>solo jazz-ballad piano for Night Café v0 (queue task 6): rootless voicings, a soft bass note, a lyrical swung melody with rests; ours (M1b). The upright bass and brushes wait for licensed libraries (task 7)</td></tr>
+<tr><td><code>modes.night_cafe.piano.left_hand_comping</code></td><td>1</td><td></td><td>a comping rhythm per section, as a pianist varies the left hand between A and the bridge (queue round 6 task 6b); the patterns are ours</td></tr>
+<tr><td><code>modes.night_cafe.piece_length_s</code></td><td>1</td><td></td><td>catalog length, ours</td></tr>
+<tr><td><code>modes.night_cafe.piece_tempo_bpm</code></td><td>1</td><td></td><td>ballad tempi a little under tempo_bpm&#39;s top, varied per piece for variety (queue round 6 task 6b); every number is ours</td></tr>
+<tr><td><code>modes.night_cafe.reference_mood</code></td><td>1</td><td></td><td>mood reference only, never its audio (decision 1)</td></tr>
+<tr><td><code>modes.night_cafe.swing_ratio</code></td><td>1</td><td></td><td>light swing (about 60/40), as a slow ballad is played; ours (M1b)</td></tr>
+<tr><td><code>modes.night_cafe.tempo_bpm</code></td><td>1</td><td></td><td>slow jazz ballad tempo, ours</td></tr>
+<tr><td><code>modes.night_cafe.trio</code></td><td>8</td><td></td><td>the jazz trio of M1b (decision 1, an atmosphere station, E16 grade C) from the four CC0 libraries Frederik approved on 8 Dec 2026 (research/nightcafe-instruments.md, catalog/licences.md). The bass about 6 dB and the brushes about 12 dB below the piano are from his queue; the two-feel, the walk into each eighth bar and the registers are ours</td></tr>
+<tr><td><code>modes.night_cafe.trio.bass.rendered_db_below_piano</code></td><td>1</td><td></td><td>M12 (Frederik, 9 Dec 2026; P-29): his wish for more bass, a preference, not evidence. 5.1 dB, 0.1 dB inside level_db_below_piano&#39;s near end, the most the range allows; all 8 pieces pass with the pad (round 7 task 2); ours</td></tr>
+<tr><td><code>modes.night_cafe.trio.brushes</code></td><td>6</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>steady, quiet time on 2 and 4 with no fills, cymbals or accents (E18: no sudden sounds; the master&#39;s sudden-sound gate applies); the swish-and-pat pattern and the level are ours</td></tr>
+<tr><td><code>modes.night_cafe.trio.brushes.section_levels</code></td><td>3</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>the brushes softer in A, a touch more present in the bridge, as a drummer lifts it (queue round 6 task 6b). A section change of a few dB is a slow, expected change; the sudden-sound gate (E04, E18) still applies to every stroke. The levels are ours</td></tr>
+<tr><td><code>modes.night_cafe.trio.lowpass_hz</code></td><td>1</td><td></td><td>the trio&#39;s highs roll off where the rest of the sound does (global.tone, decision 9: soft and dark); ours</td></tr>
+</tbody></table></div>
+<h3 id="rules-qc">Quality checks every track must pass</h3>
+<div class="table"><table>
+<thead><tr><th>Rule</th><th>Rules covered</th><th>Evidence</th><th>Design choice: why</th></tr></thead>
+<tbody>
+<tr><td><code>qc</code></td><td>6</td><td></td><td>how QC measures, not a sound rule</td></tr>
+<tr><td><code>qc.mono_fold_down</code></td><td>1</td><td></td><td>phones often play in mono (queue round 5 task 7). Information only until Frederik decides on a gate (status 8 Dec 2026, Proposals); the 3 dB flag is what two unrelated channels lose. Ours</td></tr>
+<tr><td><code>qc.research_measures</code></td><td>6</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E02" class="grade-B">E02 (B)</a>, <a href="#E13" class="grade-B">E13 (B)</a></td><td>numbers for what the evidence says matters (changing state E04, speech-band masking E02, steady loudness E13), measured on every track as information so stations and variants can be compared before any target is set; the frame sizes and the band are ours</td></tr>
+<tr><td><code>qc.research_measures.surprise</code></td><td>6</td><td><a href="#E18" class="grade-B">E18 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>round 8 task 9: a single unexpected sound disrupts (E18) and changing sound more than steady (E04); this asks whether the notes hold unexpected moves, judged against the station itself. Markov order, features, bins and the 2-SD line are ours; information only</td></tr>
+<tr><td><code>qc.sudden_sound</code></td><td>6</td><td><a href="#E18" class="grade-B">E18 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>what counts as sudden: 50 ms level, 3 s context and the 15 dB threshold are ours, to calibrate against ratings. Starting after the fade-in is ours too: the fade-in from silence is the track starting, not an event within it. Pass/fail at 0 on every station since 0.17.0 (Frederik, 8 Dec 2026): sudden sounds pull attention (E18, E04)</td></tr>
+<tr><td><code>qc.warnings</code></td><td>4</td><td><a href="#E13" class="grade-B">E13 (B)</a></td><td>M5 (Frederik, 9 Dec 2026; P-25): steady loudness keeps arousal steady (E13), so a track whose short-term loudness swings more than its station&#39;s catalog did is flagged for a listen. A warning, not a gate, until the pilot gives a reason for a limit. The numbers, just above the v05 catalog&#39;s highest per station, are ours</td></tr>
+</tbody></table></div>
+<h3 id="rules-variants">Variants on trial (never the default without a decision)</h3>
+<div class="table"><table>
+<thead><tr><th>Rule</th><th>Rules covered</th><th>Evidence</th><th>Design choice: why</th></tr></thead>
+<tbody>
+<tr><td><code>variants</code></td><td>12</td><td></td><td>listening variants, not defaults: each is a direction to judge by ear on the v04 page (QUEUE-music.md), with no claim attached. A variant that Frederik picks becomes a default only through its own spec change and evidence link</td></tr>
+<tr><td><code>variants.am</code></td><td>2</td><td><a href="#E17" class="grade-C">E17 (C)</a></td><td>an experiment for pilot candidate C3 (research/pilot-candidates.md): beta-rate amplitude modulation, after Woods et al. 2024 (E17, grade C, vendor-led, a marginal subgroup effect). On the bed only, at a gentle depth, so the piano stays as it is. Never a default, never a claim; the 15% is ours</td></tr>
+<tr><td><code>variants.ambient</code></td><td>4</td><td></td><td>the Stress Relief side of decision 9 (research/reference-profile.md): a longer room, the pad higher and slower harmony in Read and Unwind. Every number is ours, from the queue</td></tr>
+<tr><td><code>variants.bed10</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>P-24 follow-up (round 7 task 1b): at 11 dB one 10-minute seed still jumps 15.0 dB at the breath swell&#39;s trough. The bed at the near end of modes.unwind&#39;s [10, 14] fills it a little more. The 10 is the range&#39;s own end; the trial is ours</td></tr>
+<tr><td><code>variants.bed11</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>P-17 (round 5): Unwind&#39;s in-breath can enter at the breath swell&#39;s trough and jump 15.0-15.2 dB, over the sudden-sound gate. A bed 1 dB closer, inside modes.unwind&#39;s [10, 14], fills the trough. Measured on seeds 1-7; the default stays until Frederik approves</td></tr>
+<tr><td><code>variants.bossa</code></td><td>2</td><td></td><td>a slow bossa for Night Café, the other coffee-house groove (research/reference-profile.md), for the A/B group nc-bossa; no claim. The patterns are ours</td></tr>
+<tr><td><code>variants.deep</code></td><td>5</td><td></td><td>the Sleep playlist&#39;s direction for late reading (research/reference-profile.md, queue round 5 task 6): slower harmony, a lower register, fewer notes, a longer room. No sleep claim. Every number is ours, from the queue</td></tr>
+<tr><td><code>variants.expressive</code></td><td>8</td><td><a href="#E37" class="grade-C">E37 (C)</a>, <a href="#E38" class="grade-B">E38 (B)</a>, <a href="#E14" class="grade-B">E14 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>round 8 task 6: phrasing as Peaceful Piano players do it, at the tender end of the KTH rules (E37: small phrase arch, small final ritardando, legato); the melody louder, not earlier (E38). E14 and E04 set the limits: arcs closed inside each phrase, the tempo arch keeping each phrase&#39;s length, short-term SD and LRA within 0.2 LU of the default. Every amount is ours, from the queue</td></tr>
+<tr><td><code>variants.expressive_read_soft</code></td><td>8</td><td><a href="#E37" class="grade-C">E37 (C)</a>, <a href="#E14" class="grade-B">E14 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>P-30 (round 9 task 6): expressive&#39;s phrase arc on Read halved to ±1.5 velocity steps. The tender end of the KTH rules (E37) with a smaller arch; Read&#39;s isolated notes have no melody to carry an arc, and a note&#39;s level against its neighbours is what the surprise model flags (E18). E14 sets the limits as for expressive. The amount is the queue&#39;s</td></tr>
+<tr><td><code>variants.felt</code></td><td>5</td><td><a href="#E35" class="grade-C">E35 (C)</a></td><td>round 8 task 5: Peaceful Piano&#39;s felt or upright character (research/reference-profile.md) on the pianos we have, licence-free. E35 (C) backs darker = lower rated arousal; on attack it is mixed (gentle attacks went with more tension), so the attack stays small and is ours. Every number is ours, from round 9&#39;s sweep (research/felt-sweep.md): the mildest setting that halves the piano&#39;s energy above 1 kHz on both test pieces and passes QC</td></tr>
+<tr><td><code>variants.intimate</code></td><td>7</td><td></td><td>the Peaceful Piano side of decision 9 (research/reference-profile.md): a warmer, closer piano in a smaller room with the pad lower. Every number is ours, from the queue</td></tr>
+<tr><td><code>variants.long_release</code></td><td>1</td><td></td><td>round 17 task 2: at each chord change today&#39;s piano falls 20 dB in 0.3 s (research/piano-tight.md); a 3-s release lets it ring over, as a pedalled piano would. Musical quality, no claim; the 3 s is ours</td></tr>
+<tr><td><code>variants.master_gentle</code></td><td>3</td><td><a href="#E12" class="grade-B">E12 (B)</a>, <a href="#E13" class="grade-B">E13 (B)</a></td><td>round 17 task 2: his note that the piano is &#39;a bit too tight&#39;; task 1 found the master takes 3.1-3.4 dB off each Read attack (research/piano-tight.md). A slower compressor levels over seconds and takes less off each attack; QC holds the LRA limits and the sudden-sound gate (E12, E13, B). Smoother is his ear&#39;s call, not a claim; the numbers are ours</td></tr>
+<tr><td><code>variants.narrow</code></td><td>1</td><td></td><td>P-19: the piano&#39;s side channel at half, to buy mono margin. Does it sound smaller? A listening group (narrow). The 0.5 is ours</td></tr>
+<tr><td><code>variants.nc-vl</code></td><td>3</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E45" class="grade-C">E45 (C)</a>, <a href="#E44" class="grade-C">E44 (C)</a>, <a href="#E47" class="grade-B">E47 (B)</a>, <a href="#E46" class="grade-B">E46 (B)</a></td><td>M45 (Frederik, 12 Dec 2026): composer 2.0&#39;s voice leading on Night Café&#39;s comping, as a variant for his ear. Its evidence is composers.dreamy2.voice_leading&#39;s: fewer notes changing at each chord change is a smaller change of state (E04, B; E45, C, our stretch). Keeping the rootless pitch classes keeps the jazz colour; the centre (the register&#39;s middle) and the 12-semitone span are ours</td></tr>
+<tr><td><code>variants.nc_fill</code></td><td>1</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>P-66 (round 30 task 4): each of Night Café&#39;s sudden sounds without rain was a downbeat chord and bass after a thin stretch, the piano decayed for up to a bar (research/nc-jumps.md). A change against a steady background draws attention (E18, B; E04, B), so the bar before keeps a soft strike on beat 3, as the intro does since 0.25.0 (its one strike a bar made 15.9-18.9 dB jumps). The rule and its gain are ours</td></tr>
+<tr><td><code>variants.nc_pad</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>P-20 option (a) (round 6 task 2) as a variant while Frederik&#39;s M3 waits: without rain, bass notes entering after the piano and brushes thin out jump 15 dB or more; a pad 12 dB below the piano fills the gap. The voicings are the composer&#39;s, the 12 is ambient_bed&#39;s near end; ours</td></tr>
+<tr><td><code>variants.nc_pad_bass4</code></td><td>2</td><td></td><td>the queue&#39;s bass +2 dB (round 7 task 2), Frederik&#39;s preference: 4 dB below the piano, outside trio.bass.level_db_below_piano [5, 7]. A trial only: it can become a default only if Frederik widens the range</td></tr>
+<tr><td><code>variants.nc_pad_bass5</code></td><td>2</td><td></td><td>Frederik likes bass (9 Dec verdicts; his v05 picks showed no library preference): nc_pad with the bass 1 dB up, at the near end of trio.bass.level_db_below_piano. A preference, not evidence; ours</td></tr>
+<tr><td><code>variants.nc_tag_comped</code></td><td>1</td><td><a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>P-31 (round 9 task 5): a station whose pieces all end quieter than they start steps up in level at every join, more than the music&#39;s own 10-s changes. Steady loudness keeps arousal steady (E13), and a change against a steady background draws attention (E18). Restriking the tag&#39;s chord as the intro comps is ours; the 1-LU aim is the queue&#39;s</td></tr>
+<tr><td><code>variants.pad_warm</code></td><td>7</td><td><a href="#E04" class="grade-B">E04 (B)</a></td><td>round 12 task 7: a warmer pad (sine partials falling steeply, a soft chorus) for decision 9&#39;s Stress Relief side. Its filter sweeps no faster than the demo&#39;s 0.05 Hz, and the study requires the changing-state index (E04, B) not to rise, of the bed alone and of the master. Musical quality, no claim; every number is ours. Declined by Frederik on 12 Dec 2026 (M38, pack v11): today&#39;s pad stays. Kept as a variant for the record</td></tr>
+<tr><td><code>variants.pedal</code></td><td>3</td><td><a href="#E18" class="grade-B">E18 (B)</a>, <a href="#E37" class="grade-C">E37 (C)</a></td><td>round 12 task 5: a real sustain pedal (legato pedalling) instead of note lengths, for a pianist&#39;s sound: each chord&#39;s notes ring together to the change and join the next without the 30 ms lift. No pedal thumps (E18): the renderer leaves out every region a CC64 change triggers. Legato is at the tender end of the KTH rules (E37, C). The 150 ms and 600 ms are ours. Declined by Frederik on 12 Dec 2026 (M36, pack v11): today&#39;s sustain by note length stays. Kept as a variant for the record</td></tr>
+<tr><td><code>variants.read-candidate</code></td><td>1</td><td></td><td>round 8 task 8: tasks 5 and 6 together on Read. Evidence as for each part (variants.felt, expressive); the combination is ours</td></tr>
+<tr><td><code>variants.read_blend</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>round 23 task 1 (M73 (a)): Frederik&#39;s note on 13 Dec, &#39;a less dominant piano is a good thing&#39;. The bed 7.5 dB below the piano, 1.5 dB closer than the catalog&#39;s 9, so the piano leads less and the bed carries more of the gaps between Read&#39;s isolated notes (E18, direction only). Decision 9&#39;s even blend is a design choice; the 7.5 is ours</td></tr>
+<tr><td><code>variants.read_gentle_master</code></td><td>3</td><td><a href="#E12" class="grade-B">E12 (B)</a>, <a href="#E13" class="grade-B">E13 (B)</a></td><td>round 19 task 3b (P-52 (a)): round 18 found the limiter is part of Read&#39;s &#39;tight&#39; sound (research/read-loudness.md), and -16 LUFS under a -1.5 dB ceiling forces about 4.5 dB off Read&#39;s loudest peaks. A softer knee and a quicker limiter keep that but let less of it fall on each attack (research/read-gentle-master.md). QC holds the loudness, LRA and sudden-sound gates (E12, E13, B). Smoother is his ear&#39;s call, not a claim; the settings are ours</td></tr>
+<tr><td><code>variants.read_low</code></td><td>3</td><td><a href="#E35" class="grade-C">E35 (C)</a>, <a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>round 37: a second character for Read, lower and with about half the notes: register lowers rated energy arousal (E35, C), fewer notes are less changing-state sound (E04, the direction only), and the closer bed carries the longer gaps (E18). The register and the plans are variant deep&#39;s; the combination is ours, for his ear</td></tr>
+<tr><td><code>variants.read_quiet</code></td><td>1</td><td><a href="#E12" class="grade-B">E12 (B)</a>, <a href="#E13" class="grade-B">E13 (B)</a></td><td>round 18 task 1 (M59, P-49): a trial to hear whether the limiter is what Frederik calls &#39;tight&#39;. -16 LUFS under a -1.5 dB ceiling forces at least 4.5 dB off Read&#39;s loudest peaks (research/piano-tight.md); at -18 the limiter has 2 dB less to take. Never a catalog track: QC&#39;s loudness (global.master) fails it. Steadiness gates as for every track (E12, E13, B)</td></tr>
+<tr><td><code>variants.read3</code></td><td>1</td><td><a href="#E04" class="grade-B">E04 (B)</a></td><td>Read&#39;s progressions sit at chords_per_piece&#39;s limit, and 31% of piece pairs share one (round 5 task 4): a third chord (ii, IV or vi, never V, so no dominant pull back to I) for variety over hours. More harmonic change is what E04&#39;s changing-state effect counts against, so this is measured as a proposal for Frederik, not a default. The chord choices are ours</td></tr>
+<tr><td><code>variants.read50</code></td><td>1</td><td><a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>round 37: tempi for a station whose pieces differ in tempo. Each piece keeps one steady tempo: a melody that changed tempo as it played disrupted recall more than one that didn&#39;t (E04), and a change between pieces, minutes apart, wasn&#39;t tested there. E13 gives only the direction (slower, less arousal). Variety from piece to piece is Frederik&#39;s taste to judge; every number is ours</td></tr>
+<tr><td><code>variants.read50_low</code></td><td>1</td><td><a href="#E35" class="grade-C">E35 (C)</a>, <a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>round 37: a second character for Read, lower and with about half the notes: register lowers rated energy arousal (E35, C), fewer notes are less changing-state sound (E04, the direction only), and the closer bed carries the longer gaps (E18). The register and the plans are variant deep&#39;s; the combination is ours, for his ear</td></tr>
+<tr><td><code>variants.read54</code></td><td>1</td><td><a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>round 37: tempi for a station whose pieces differ in tempo. Each piece keeps one steady tempo: a melody that changed tempo as it played disrupted recall more than one that didn&#39;t (E04), and a change between pieces, minutes apart, wasn&#39;t tested there. E13 gives only the direction (slower, less arousal). Variety from piece to piece is Frederik&#39;s taste to judge; every number is ours</td></tr>
+<tr><td><code>variants.read54_low</code></td><td>1</td><td><a href="#E35" class="grade-C">E35 (C)</a>, <a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>round 37: a second character for Read, lower and with about half the notes: register lowers rated energy arousal (E35, C), fewer notes are less changing-state sound (E04, the direction only), and the closer bed carries the longer gaps (E18). The register and the plans are variant deep&#39;s; the combination is ours, for his ear</td></tr>
+<tr><td><code>variants.read64</code></td><td>1</td><td><a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>round 37: tempi for a station whose pieces differ in tempo. Each piece keeps one steady tempo: a melody that changed tempo as it played disrupted recall more than one that didn&#39;t (E04), and a change between pieces, minutes apart, wasn&#39;t tested there. E13 gives only the direction (slower, less arousal). Variety from piece to piece is Frederik&#39;s taste to judge; every number is ours</td></tr>
+<tr><td><code>variants.read68</code></td><td>1</td><td><a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>round 37: tempi for a station whose pieces differ in tempo. Each piece keeps one steady tempo: a melody that changed tempo as it played disrupted recall more than one that didn&#39;t (E04), and a change between pieces, minutes apart, wasn&#39;t tested there. E13 gives only the direction (slower, less arousal). Variety from piece to piece is Frederik&#39;s taste to judge; every number is ours</td></tr>
+<tr><td><code>variants.room_conv</code></td><td>11</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>round 12 task 6: a small warm room, shaped in code (seeded early reflections, a tail whose highs die sooner), at the energy of today&#39;s IR so it changes the reverb&#39;s shape, not its amount. Musical quality, no claim. Held to the steadiness gates (E04, E18) by QC; every number is ours</td></tr>
+<tr><td><code>variants.room_conv_hall</code></td><td>11</td><td></td><td>round 12 task 6: a larger soft hall by the same recipe as room_conv, for the comparison; musical quality, no claim. Every number is ours. Declined by Frederik on 12 Dec 2026 (M37, pack v11): today&#39;s reverb stays. Kept as a variant for the record</td></tr>
+<tr><td><code>variants.smooth</code></td><td>1</td><td><a href="#E12" class="grade-B">E12 (B)</a>, <a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E35" class="grade-C">E35 (C)</a></td><td>round 17 task 2: the tone variants that moved task 1&#39;s measures the right way without failing QC, together (research/tone-variants.md). The evidence is each part&#39;s (master_gentle, soft_layers; long_release and read_send are ours). Smoother is his ear&#39;s call, not a claim</td></tr>
+<tr><td><code>variants.smooth_felt</code></td><td>1</td><td><a href="#E12" class="grade-B">E12 (B)</a>, <a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E35" class="grade-C">E35 (C)</a></td><td>round 17 task 2: smooth with the felt hammer (variants.felt) on top, as the queue asks. Felt is still a variant (M25 waits for Frederik&#39;s rating)</td></tr>
+<tr><td><code>variants.soft-in</code></td><td>1</td><td><a href="#E18" class="grade-B">E18 (B)</a></td><td>P-17: the same entry played softer (first note -0.04, second -0.02 on the gain scale, about 4 and 2 velocity steps), so the blend Frederik rated stays as it is. The numbers are ours</td></tr>
+<tr><td><code>variants.soft_layers</code></td><td>1</td><td><a href="#E35" class="grade-C">E35 (C)</a></td><td>round 17 task 2: every Read note plays one velocity (42-44, two of Salamander&#39;s 15 layers; research/piano-tight.md). Softer layers are darker; brighter goes with more rated arousal and tension (E35, C, isolated tones, not piano). The offset of 10 is ours</td></tr>
+<tr><td><code>variants.three</code></td><td>3</td><td></td><td>3/4 Work for the A/B group meter: the same piece&#39;s chords and sections in waltz time, at 72 BPM over 80 bars so it lasts as long as the 4/4 version. Every number is ours</td></tr>
+<tr><td><code>variants.v2-candidate</code></td><td>1</td><td></td><td>round 12 task 9: composer 2.0 with tasks 5-7 together (the pedal, the room, the warmer pad), so his ear can judge the direction as a whole. Evidence as for each part (composers.dreamy2, variants.pedal, room_conv_hall, pad_warm); the combination is ours. Since 0.44.1 (round 13 task 2) it combines nothing: Frederik declined the pedal, the hall and pad_warm on 12 Dec (M36-M38), so it is dreamy2 as it is</td></tr>
+<tr><td><code>variants.work-calm</code></td><td>1</td><td><a href="#E39" class="grade-C">E39 (C)</a>, <a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E41" class="grade-B">E41 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E35" class="grade-C">E35 (C)</a></td><td>round 8 task 7: the changes that lowered tempo, density and register most without failing anything (research/work-calm-study.md), together. Each factor&#39;s direction is backed at C (E39, E13 tempo; E41, E04 density; E35 register); the combination is ours, for his ear and later the pilot list</td></tr>
+<tr><td><code>variants.work-candidate</code></td><td>1</td><td></td><td>round 8 task 8: tasks 5-7 together, so his ear can judge the direction as a whole during real work. Evidence as for each part (variants.felt, expressive, work-calm); the combination is ours</td></tr>
+<tr><td><code>variants.work-dreamy2-nomotif</code></td><td>1</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a>, <a href="#E53" class="grade-B">E53 (B)</a></td><td>round 13 task 3, for his ear (M32 waiting): pack v11&#39;s blind Work pair kept dreamy (5 against 3), and round 12 measured that on Work the motifs add a point of deviants (E18, B) while the tune coming back is their point. Every melody note is a change of state (E04, B), and liking peaks at moderate predictability in focused listening (E53, B, unverified), so whether a returning tune pulls attention is for the ear and the pilot (candidate C2). The switch is ours. Two tries at Work 150633&#39;s sudden sound without motifs (resting, then softening, the left hand after a root left out) were undone: the first thinned the bars into more sudden sounds, the second traded the jump for a loudness range over Work&#39;s limit (E18, E13)</td></tr>
+<tr><td><code>variants.work-fixed</code></td><td>1</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>P-48 (round 17 task 3): dreamy2 on Work with composers.dreamy2.left_hand_from_voicing.thin_entry on, for the sudden-sound gate (E18, B). Work&#39;s composer stays Frederik&#39;s choice (M46)</td></tr>
+<tr><td><code>variants.work-fixed-nomotif</code></td><td>1</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a>, <a href="#E53" class="grade-B">E53 (B)</a></td><td>round 17 task 3: work-fixed without the returning tune (variants.work-dreamy2-nomotif&#39;s evidence and caveats); the pair pack v14 plays against today&#39;s dreamy (M46)</td></tr>
+<tr><td><code>variants.work-fixed-try0</code></td><td>2</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>round 17 task 3, try 0 kept for the record: thin_entry in mode leave_out. On Work 150600-150623 it passed 17 of 24 against 20 today: the melody jumped over the same thin tail (research/work-fix-study.md)</td></tr>
+<tr><td><code>variants.work-grammar</code></td><td>2</td><td><a href="#E57" class="grade-B">E57 (B)</a>, <a href="#E52" class="grade-C">E52 (C)</a>, <a href="#E47" class="grade-B">E47 (B)</a>, <a href="#E45" class="grade-C">E45 (C)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>M41 (P-42, Frederik, 12 Dec 2026): the harmony grammar&#39;s evidence is composers.dreamy2.harmony_grammar&#39;s. The left-hand rule serves the sudden-sound gate (qc.sudden_sound: a level jump after a thin stretch, E04 B, E18): a low root after a gap was each of Work&#39;s jumps. The 3-s gap and the E flat 3 threshold are ours</td></tr>
+<tr><td><code>variants.work_low</code></td><td>2</td><td><a href="#E35" class="grade-C">E35 (C)</a></td><td>round 8 task 7d: the melody lower. E35 (C): rated energy arousal rises with register. 3 semitones is ours, inside the spec&#39;s melody register</td></tr>
+<tr><td><code>variants.work_soft</code></td><td>1</td><td><a href="#E35" class="grade-C">E35 (C)</a></td><td>round 8 task 7b: softer playing. Masters are normalised to -16 LUFS, so it changes the timbre (softer, darker sample layers: E35, C), not the level. The 4 steps are the queue&#39;s</td></tr>
+<tr><td><code>variants.work70</code></td><td>1</td><td><a href="#E39" class="grade-C">E39 (C)</a>, <a href="#E13" class="grade-B">E13 (B)</a></td><td>round 8 task 7a: slower Work for calm (his Work long mix scored calm 3 against Read&#39;s 5). E39 and E13 give the direction (slower, less arousal), from far larger contrasts than 76 to 70 BPM; E10 found faster music better for recall, so this is a calm choice, not a performance one. 70 is the range&#39;s own end</td></tr>
+<tr><td><code>variants.work72</code></td><td>1</td><td><a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>round 37: tempi for a station whose pieces differ in tempo. Each piece keeps one steady tempo: a melody that changed tempo as it played disrupted recall more than one that didn&#39;t (E04), and a change between pieces, minutes apart, wasn&#39;t tested there. E13 gives only the direction (slower, less arousal). Variety from piece to piece is Frederik&#39;s taste to judge; every number is ours</td></tr>
+<tr><td><code>variants.work80</code></td><td>1</td><td><a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>round 37: tempi for a station whose pieces differ in tempo. Each piece keeps one steady tempo: a melody that changed tempo as it played disrupted recall more than one that didn&#39;t (E04), and a change between pieces, minutes apart, wasn&#39;t tested there. E13 gives only the direction (slower, less arousal). Variety from piece to piece is Frederik&#39;s taste to judge; every number is ours</td></tr>
+<tr><td><code>variants.work84</code></td><td>1</td><td><a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E04" class="grade-B">E04 (B)</a></td><td>round 37: tempi for a station whose pieces differ in tempo. Each piece keeps one steady tempo: a melody that changed tempo as it played disrupted recall more than one that didn&#39;t (E04), and a change between pieces, minutes apart, wasn&#39;t tested there. E13 gives only the direction (slower, less arousal). Variety from piece to piece is Frederik&#39;s taste to judge; every number is ours</td></tr>
+</tbody></table></div>
+<h3 id="rules-curation">curation</h3>
+<div class="table"><table>
+<thead><tr><th>Rule</th><th>Rules covered</th><th>Evidence</th><th>Design choice: why</th></tr></thead>
+<tbody>
+<tr><td><code>curation</code></td><td>11</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a>, <a href="#E13" class="grade-B">E13 (B)</a>, <a href="#E14" class="grade-B">E14 (B)</a></td><td>round 12 task 8: a seed search that ranks candidates by background fit (a steady texture, E04; few notes that stick out, E18; steady loudness, E13 and E14) and then by difference from the pieces already picked, so a station does not repeat itself. The weights, the z-scores and the greedy pick are ours, written before any result; a person keeps or swaps every pick (decision 3). 0.55.1 (round 26 task 2): Night Café&#39;s pieces are compared by the same four parts on the ballad&#39;s own score (night_cafe_measure), also ours. 0.58.1 (round 36 task 1, P-74): the changing-state index (E04) is compared within a key, because on Read it followed the key more than the piece; the tonic as the key, the 3 candidates and the pooled spread are ours</td></tr>
+</tbody></table></div>
+<h3 id="rules-composers">composers</h3>
+<div class="table"><table>
+<thead><tr><th>Rule</th><th>Rules covered</th><th>Evidence</th><th>Design choice: why</th></tr></thead>
+<tbody>
+<tr><td><code>composers.by_station</code></td><td>4</td><td></td><td>M30, approved by Frederik on 12 Dec 2026 after pack v11 (research/verdicts-2026-12-09.md): dreamy2 for Read and Unwind as round 12 tuned it, with its modules as round 12 left them on those stations (M31, M33, M34, M35); Work keeps dreamy, which he kept in the blind pair (5 against 3). A person chooses (decision 3); one listener&#39;s first impressions, so a choice, not evidence. Each module keeps its own evidence links below</td></tr>
+<tr><td><code>composers.dreamy2</code></td><td>0</td><td></td><td>composer 2.0 (music queue round 12): musical quality, coherence and naturalness are design choices, said plainly; each module names the evidence for its direction below. Built beside dreamy in round 12; Frederik chose it from listening pack v11 as the default for Read and Unwind (M30, 12 Dec 2026; see composers.by_station). Decision 3: a person chooses</td></tr>
+<tr><td><code>composers.dreamy2.dynamics_plan</code></td><td>12</td><td><a href="#E14" class="grade-B">E14 (B)</a>, <a href="#E58" class="grade-C">E58 (C)</a></td><td>gentle sections with no build across a piece: crescendos raise arousal in proportion (E14, B), and people choose calm music for reading and study (E58, C), so the plan&#39;s offsets are a velocity step or two and the last section is never louder than the first. The numbers are ours, held inside the station&#39;s loudness range</td></tr>
+<tr><td><code>composers.dreamy2.harmony_grammar</code></td><td>9</td><td><a href="#E57" class="grade-B">E57 (B)</a>, <a href="#E52" class="grade-C">E52 (C)</a>, <a href="#E47" class="grade-B">E47 (B)</a>, <a href="#E45" class="grade-C">E45 (C)</a></td><td>decision 9&#39;s harmony (no dominant-to-tonic cadence, slow changes) as a small closed grammar of moves instead of fixed loops: unexpected chords raise tension and skin conductance (E57, B), so no chord comes from outside the grammar; an out-of-key note stands out more in a plain texture (E52, C), so a borrowed chord is rare, in B only and never in Read; tonic pedals keep the bass still (E45, C). No V to I is a style decision (decision 9), not shown to lower surprise. The moves and the pedal, planing and borrowed rates are ours</td></tr>
+<tr><td><code>composers.dreamy2.left_hand_from_voicing</code></td><td>3</td><td></td><td>the left hand plays the pad&#39;s voicing (task a), so piano and pad move together and the left hand inherits its small motion (E45, C, the direction only); the sustained share is ours. Musical quality, no claim</td></tr>
+<tr><td><code>composers.dreamy2.left_hand_from_voicing.high_root_after_gap</code></td><td>4</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>P-42: a root struck high after a gap was Work 150633&#39;s sudden sound (15 dB over the bed); an octave lower, or the bed&#39;s bass alone, enters softer. Off by default; the numbers are ours</td></tr>
+<tr><td><code>composers.dreamy2.left_hand_from_voicing.thin_entry</code></td><td>7</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>P-48 (round 17 task 3): each of Work&#39;s sudden sounds under dreamy2 came 2 beats after a lone strike: the left hand with the melody, or a low root alone, 15-16 dB over the tail before it (research/work-jumps.md). A change against a steady background draws attention (E18, B; E04, B). Try 0 (leave_out) left the left hand out there, and the melody jumped over the same thin tail; try 1 (fill, 0.52.0) fills the thin stretch with one left-hand chord tone, after at most two onsets in the 3 s before (tune 2; one in try 1 left two sudden sounds). Off by default; the thresholds and the fill are ours</td></tr>
+<tr><td><code>composers.dreamy2.motifs</code></td><td>6</td><td><a href="#E50" class="grade-B">E50 (B)</a>, <a href="#E51" class="grade-B">E51 (B)</a>, <a href="#E48" class="grade-B">E48 (B)</a>, <a href="#E49" class="grade-B">E49 (B)</a>, <a href="#E54" class="grade-B">E54 (B)</a>, <a href="#E56" class="grade-C">E56 (C)</a>, <a href="#E18" class="grade-B">E18 (B)</a></td><td>returns make a piece predictable, and a predictable sound distracts less even with many changes in it (E50, B); capture comes from broken expectations, not novelty (E51, B), so the form returns at regular points and never breaks its own pattern; melodies keep to steps and turn after a leap (E48, B), surprise raises arousal (E49, B); repetition in the background raises liking (E54, B), and fewer distinct items disrupt less (E56, C). The forms and the reuse floor are ours. It pulls two ways: liking peaks at moderate predictability in focused listening (E53, B), and every melody note is still a change of state (E04): whether a melody distracts more than motifs is pilot candidate C2</td></tr>
+<tr><td><code>composers.dreamy2.voice_leading</code></td><td>7</td><td><a href="#E04" class="grade-B">E04 (B)</a>, <a href="#E45" class="grade-C">E45 (C)</a>, <a href="#E44" class="grade-C">E44 (C)</a>, <a href="#E47" class="grade-B">E47 (B)</a>, <a href="#E46" class="grade-B">E46 (B)</a></td><td>fewer notes changing at each chord change is a smaller change of state: changing-state sound disrupts more than steady sound (E04, B), and disruption grows with the pitch change within a stream (E45, C, tones and serial recall, our stretch to a pad); held common tones sound on through the bed&#39;s chord crossfade. Spacing wide in the bass and no rough low intervals follow Huron&#39;s masking principle (E44, C) and the cost of dissonance (E47, B); the top voice is the most salient (E46, B), so a leaping top voice costs extra. The register, the motion cap and the low-close thresholds are ours. No parallel fifths or octaves is style, not evidence (E44: fusing voices means fewer streams)</td></tr>
+</tbody></table></div>
+<h2 id="design-choices">Rules that rest on design choice only</h2>
+<p>63 of the 172 links have no study behind them. They are our own calls, each with its reason above.</p>
+<ul class="compact">
+<li><code>composers.by_station</code></li>
+<li><code>composers.dreamy2</code></li>
+<li><code>composers.dreamy2.left_hand_from_voicing</code></li>
+<li><code>global.album.one_key_area</code></li>
+<li><code>global.album.pieces_per_album</code></li>
+<li><code>global.album.playlist_order</code></li>
+<li><code>global.longform</code></li>
+<li><code>global.master</code></li>
+<li><code>instruments.ambient_bed</code></li>
+<li><code>instruments.layers_optional.cafe_room</code></li>
+<li><code>instruments.layers_optional.cafe_room.default</code></li>
+<li><code>instruments.layers_optional.rain.default</code></li>
+<li><code>instruments.lead_piano</code></li>
+<li><code>instruments.lead_piano.source_now</code></li>
+<li><code>instruments.lead_piano.source_release</code></li>
+<li><code>instruments.lead_piano.stereo_width</code></li>
+<li><code>modes.night_cafe.ensemble</code></li>
+<li><code>modes.night_cafe.feel</code></li>
+<li><code>modes.night_cafe.harmony</code></li>
+<li><code>modes.night_cafe.harmony.dominants</code></li>
+<li><code>modes.night_cafe.harmony.minor_chords</code></li>
+<li><code>modes.night_cafe.keys</code></li>
+<li><code>modes.night_cafe.notes_per_second_max</code></li>
+<li><code>modes.night_cafe.piano</code></li>
+<li><code>modes.night_cafe.piano.left_hand_comping</code></li>
+<li><code>modes.night_cafe.piece_length_s</code></li>
+<li><code>modes.night_cafe.piece_tempo_bpm</code></li>
+<li><code>modes.night_cafe.reference_mood</code></li>
+<li><code>modes.night_cafe.swing_ratio</code></li>
+<li><code>modes.night_cafe.tempo_bpm</code></li>
+<li><code>modes.night_cafe.trio</code></li>
+<li><code>modes.night_cafe.trio.bass.rendered_db_below_piano</code></li>
+<li><code>modes.night_cafe.trio.lowpass_hz</code></li>
+<li><code>modes.read.harmony</code></li>
+<li><code>modes.read.piano</code></li>
+<li><code>modes.read.piece_length_s</code></li>
+<li><code>modes.unwind.notes_per_second_max</code></li>
+<li><code>modes.unwind.session_min</code></li>
+<li><code>modes.work.harmony</code></li>
+<li><code>modes.work.harmony.first_chord</code></li>
+<li><code>modes.work.harmony.unchanged_harmony_bars_max</code></li>
+<li><code>modes.work.meter</code></li>
+<li><code>modes.work.piano</code></li>
+<li><code>modes.work.piano.melody_above_left_hand_min_semitones</code></li>
+<li><code>modes.work.piano.phrase_end</code></li>
+<li><code>modes.work.piece_length_s</code></li>
+<li><code>modes.work.piece_tempo_neighbour_step_min_bpm</code></li>
+<li><code>qc</code></li>
+<li><code>qc.mono_fold_down</code></li>
+<li><code>variants</code></li>
+<li><code>variants.ambient</code></li>
+<li><code>variants.bossa</code></li>
+<li><code>variants.deep</code></li>
+<li><code>variants.intimate</code></li>
+<li><code>variants.long_release</code></li>
+<li><code>variants.narrow</code></li>
+<li><code>variants.nc_pad_bass4</code></li>
+<li><code>variants.nc_pad_bass5</code></li>
+<li><code>variants.read-candidate</code></li>
+<li><code>variants.room_conv_hall</code></li>
+<li><code>variants.three</code></li>
+<li><code>variants.v2-candidate</code></li>
+<li><code>variants.work-candidate</code></li>
+</ul>
+<h2 id="evidence">The evidence</h2>
+<section class="entry" id="E01">
+<h3><span class="badge grade-A">E01</span> No vocals or speech, ever</h3>
+<p class="meta">Grade A: a meta-analysis or a replicated finding Checked against the source.</p>
+<p><strong>Finding.</strong> Background sound slightly hurt reading comprehension (g = -0.21). Intelligible speech and music with lyrics hurt most; instrumental music and steady noise were close to zero.</p>
+<p><strong>Caveats.</strong> Short lab reading tests. A within-subject correlation of 0.74 was assumed for every within-subject study. No funnel asymmetry. Non-lyrical music was close to zero: the evidence is against speech and lyrics, not for any benefit from instrumental music.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6139986" rel="noopener">Vasilev MR, Kirkby JA, Angele B (2018). Auditory distraction during reading: a Bayesian meta-analysis of a continuing controversy. Perspectives on Psychological Science 13(5): 567-597</a></p>
+</section>
+<section class="entry" id="E02">
+<h3><span class="badge grade-B">E02</span> No chatter; speech mask layer</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Proofreading was worse with intelligible speech than with masked speech or steady noise (all at 48 dBA). Reading comprehension and computer tasks were unaffected. Speech was rated the most disturbing.</p>
+<p><strong>Caveats.</strong> Abstract only. Across studies the proofreading effect is not robust: E01 pooled proofreading under intelligible speech at g = -0.09 [-0.30, 0.07] (6 studies).</p>
+<p class="source"><strong>Source.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/16950722/" rel="noopener">Venetjoki N, Kaarlela-Tuomaala A, Keskinen E, Hongisto V (2006). The effect of speech and speech intelligibility on task performance. Ergonomics 49(11): 1068-1091</a></p>
+</section>
+<section class="entry" id="E03">
+<h3><span class="badge grade-B">E03</span> No chatter: no café murmur either</h3>
+<p class="meta">Grade B: one or a few studies Partly checked against the source.</p>
+<p><strong>Finding.</strong> One and two voices disrupted serial recall about equally; a babble of six voices from one place disrupted less, but spreading the voices across locations restored the disruption. In a simulated open-plan office, two and four talkers were no less distracting than one (rated distraction was higher with four).</p>
+<p><strong>Caveats.</strong> Jones &amp; Macken 1995 was not read in full: its abstract is quoted from Yadav et al. and the metadata from Crossref. Serial recall and short lab tests. The evidence supports &quot;a few voices distract as much as one&quot;; a dense babble of many voices from one place may distract less, so the ban on café murmur also rests on decision 8.</p>
+<p><strong>Why this grade.</strong> Source found 3 Dec 2026 (was &#39;to find&#39;): two lab studies agree, so B.</p>
+<p class="source"><strong>Source.</strong> <a href="https://arxiv.org/abs/2304.12817" rel="noopener">Jones DM, Macken WJ (1995). Auditory babble and cognitive efficiency: role of number of voices and their location. Journal of Experimental Psychology: Applied 1(3): 216-226; and Yadav M, Kim J, Cabrera D, de Dear R (2017). Auditory distraction in open-plan office environments: the effect of multi-talker acoustics. Applied Acoustics 126: 68-80</a></p>
+</section>
+<section class="entry" id="E04">
+<h3><span class="badge grade-B">E04</span> Steady sound: no sudden events, steady rain, same key and tempo per album</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Sound that keeps changing disrupts serial short-term memory more than steady sound (the changing-state effect). In this music study, a melody that changed tempo disrupted recall more than one that didn&#39;t; changes of mode (major/minor) did not add disruption.</p>
+<p><strong>Caveats.</strong> Our table had the wrong title and no authors. The changing-state effect is well replicated for serial recall (reviews: Banbury et al. 2001, Human Factors 43:12-29; Hughes 2014), but no meta-analysis was found, and it did not appear in mental arithmetic (Kattner et al. 2023) or a missing-item task (Hughes et al. 2007). For reading, E01 found instrumental music no worse than steady noise, against the changing-state prediction. Extending it to rain texture or album keys is our reasoning.</p>
+<p><strong>Why this grade.</strong> Lowered from A: the cited paper is one 57-person study. The effect itself is well replicated, but only for serial recall; for the reading and work our rules aim at it is not shown, and E01 points the other way for instrumental music.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7381464" rel="noopener">Schweppe J, Knigge J (2020). Irrelevant music: how suprasegmental changes of a melody&#39;s tempo and mode affect the disruptive potential of music on serial recall. Memory &amp; Cognition 48(6): 982-993</a></p>
+</section>
+<section class="entry" id="E05">
+<h3><span class="badge grade-A">E05</span> Music to unwind (claim: &#39;helps you unwind&#39;)</h3>
+<p class="meta">Grade A: a meta-analysis or a replicated finding Checked against the source.</p>
+<p><strong>Finding.</strong> Across 104 randomised trials, music interventions reduced stress: d = 0.38 on physiological and d = 0.55 on psychological outcomes (mostly state anxiety). About 85% of the studies were in medical settings.</p>
+<p><strong>Caveats.</strong> Settings: physiological 27 surgery, 24 procedures, 10 non-medical (16%); psychological 23/44/12 (15% non-medical, which also includes chronic patients). Includes music therapy. Do not quote these effect sizes for healthy everyday listeners: see E06.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/31167611/" rel="noopener">de Witte M, Spruit A, van Hooren S, Moonen X, Stams GJ (2020). Effects of music interventions on stress-related outcomes: a systematic review and two meta-analyses. Health Psychology Review 14(2): 294-324</a></p>
+</section>
+<section class="entry" id="E06">
+<h3><span class="badge grade-A">E06</span> Caveat on E05: no effect-size claims for healthy listeners</h3>
+<p class="meta">Grade A: a meta-analysis or a replicated finding Checked against the source.</p>
+<p><strong>Finding.</strong> In healthy people recovering from a lab stressor, music was no better than silence or a control sound: g = 0.15, 95% CI -0.21 to 0.52, not significant.</p>
+<p><strong>Caveats.</strong> Only 14 studies, high heterogeneity, many subgroups rest on 1-2 studies. Short-term lab recovery only; music before the stressor excluded.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9205498" rel="noopener">Adiasto K, Beckers DGJ, van Hooff MLM, Roelofs K, Geurts SAE (2022). Music listening and stress recovery in healthy individuals: a systematic review with meta-analysis of experimental studies. PLOS ONE 17(6): e0270031</a></p>
+</section>
+<section class="entry" id="E07">
+<h3><span class="badge grade-C">E07</span> Unwind framed as a deliberate break</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> In students&#39; daily life, listening to music went with lower stress afterwards; the strongest association was when they listened in order to relax (lower stress and lower cortisol).</p>
+<p><strong>Caveats.</strong> Correlational: people chose their own music and reason; intent was never manipulated, so it shows an association, not that framing a session as a break causes the benefit. Abstract only.</p>
+<p><strong>Why this grade.</strong> Lowered from B: one observational study. Nothing tests whether presenting Unwind as a deliberate break causes the benefit, so for our rule it is close to mechanism only.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/26142566/" rel="noopener">Linnemann A, Ditzen B, Strahler J, Doerr JM, Nater UM (2015). Music listening as a means of stress reduction in daily life. Psychoneuroendocrinology 60: 82-90</a></p>
+</section>
+<section class="entry" id="E08">
+<h3><span class="badge grade-C">E08</span> Rain / water layer</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> Women who heard rippling water before a stress test had lower cortisol than those who heard relaxing music (not lower than silence, and only after adjusting for covariates), and faster recovery of one autonomic measure (RSA) than silence. Music sped up salivary alpha-amylase recovery; heart rate did not differ.</p>
+<p><strong>Caveats.</strong> Healthy women aged 20-30 only. One piece of music (Allegri&#39;s Miserere, choral, with voices). Sound played before the stressor, not during recovery.</p>
+<p><strong>Why this grade.</strong> Lowered from B: one small study, sound before rather than after the stressor, and the water result depends on covariate adjustment and is only against music, not silence.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3734071" rel="noopener">Thoma MV, La Marca R, Brönnimann R, Finkel L, Ehlert U, Nater UM (2013). The effect of music on the human stress response. PLoS ONE 8(8): e70156</a></p>
+</section>
+<section class="entry" id="E09">
+<h3><span class="badge grade-C">E09</span> Rain / nature layer</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> After a stressful arithmetic task, skin conductance tended to recover faster with nature sound (a fountain and birdsong) than with noise; the difference was significant only against loud (80 dB) road traffic.</p>
+<p><strong>Caveats.</strong> Small, short exposures over headphones. The nature sound was birdsong (separate events) plus a fountain, not rain. Not significant against equally loud traffic or quiet ambience.</p>
+<p><strong>Why this grade.</strong> Lowered from B: one small study with a marginal effect, significant only against loud traffic, and a stimulus unlike steady rain. CLAUDE.md decision 7 cited it more strongly than it supports; rewritten 4 Dec 2026 to match: rain is a design choice held to the steadiness rules, with no recovery claim.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2872309" rel="noopener">Alvarsson JJ, Wiens S, Nilsson ME (2010). Stress recovery during exposure to nature sound and environmental noise. International Journal of Environmental Research and Public Health 7(3): 1036-1046</a></p>
+</section>
+<section class="entry" id="E10">
+<h3><span class="badge grade-B">E10</span> Work: bright, not sad; avoid sad minor music</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Positive-valence background music gave better immediate recall and verbal fluency than negative-valence music, and fast (130 bpm) better than slow, at 50-55 dB. Delayed recall and trail-making did not differ.</p>
+<p><strong>Caveats.</strong> Exploratory; one piece per cell, so instrumentation is confounded with tempo and valence; liking differed a lot. No silence control, so it cannot show music beats quiet. Some reported df and p values look inconsistent. Its tempo result favours fast music (130 bpm), which does not support our slow Work tempo.</p>
+<p class="source"><strong>Source.</strong> <a href="https://link.springer.com/article/10.1007/s41809-024-00144-8" rel="noopener">Hofbauer LM, Lachmann T, Rodriguez FS (2024). Background music varying in tempo and emotional valence differentially affects cognitive task performance: experimental within-participant comparison. Journal of Cultural Cognitive Science 8: 139-150</a></p>
+</section>
+<section class="entry" id="E11">
+<h3><span class="badge grade-C">E11</span> Avoid sad music (minor-chord cap)</h3>
+<p class="meta">Grade C: weak or indirect evidence Partly checked against the source.</p>
+<p><strong>Finding.</strong> Listening to a self-chosen sad piece increased depressed mood in students who scored high on rumination (who also liked such music). A companion study found the rise in both ruminators and non-ruminators.</p>
+<p><strong>Caveats.</strong> Self-chosen sad songs, probably often with vocals and personal associations; short-term mood only. Neither study tests minor harmony in instrumental background music.</p>
+<p><strong>Why this grade.</strong> Lowered from B: uncontrolled pre/post studies with self-chosen sad songs, far from a cap on minor chords in instrumental music. For the narrow claim (sad songs can lower mood in ruminators) it would be B.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1525/mp.2015.32.4.313" rel="noopener">Garrido S, Schubert E (2015). Music and people with tendencies to depression. Music Perception 32(4): 313-321; see also Garrido S, Schubert E (2015). Moody melodies: do they cheer us up? Psychology of Music 43(2): 244-261</a></p>
+</section>
+<section class="entry" id="E12">
+<h3><span class="badge grade-B">E12</span> Read: never fast and loud</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Only fast (150 bpm) and loud (72 dB) music hurt reading comprehension compared with silence; fast-soft, slow-loud and slow-soft did not differ from silence.</p>
+<p><strong>Caveats.</strong> Six questions per passage; baseline from a different group; &#39;slow&#39; was 110 bpm, far faster than our tempi.</p>
+<p class="source"><strong>Source.</strong> <a href="https://sites.utm.utoronto.ca/sites/sites.utm.utoronto.ca.glenn_website/files/download/ThompsonEtAl2012.pdf" rel="noopener">Thompson WF, Schellenberg EG, Letnic AK (2012). Fast and loud background music disrupts reading comprehension. Psychology of Music 40(6): 700-708</a></p>
+</section>
+<section class="entry" id="E13">
+<h3><span class="badge grade-B">E13</span> Tempo and arousal; silence calms</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Faster music raised arousal (breathing, heart rate, blood pressure), mainly through tempo; a 2-minute silence between tracks brought heart rate, blood pressure and minute ventilation below baseline.</p>
+<p><strong>Caveats.</strong> Small young sample, one track per style, no time-matched control. The pause was a silence block between tracks, not rests within music. It does not test loudness range.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1860846" rel="noopener">Bernardi L, Porta C, Sleight P (2006). Cardiovascular, cerebrovascular, and respiratory changes induced by different types of music in musicians and non-musicians: the importance of silence. Heart 92(4): 445-452</a></p>
+</section>
+<section class="entry" id="E14">
+<h3><span class="badge grade-B">E14</span> No crescendos; low loudness range</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Musical crescendos raised blood pressure and heart rate and narrowed skin blood vessels in proportion to the crescendo; steady emphasis did the opposite.</p>
+<p><strong>Caveats.</strong> Small homogeneous sample, sung opera, no mood or task outcome, same lab as E13. Decrescendos were not analysed (the press release&#39;s &#39;decrescendos induce relaxation&#39; refers to earlier work).</p>
+<p><strong>Why this grade.</strong> Primary source found 3 Dec 2026 (was the AHA press release). The ~10 s phrase finding is split out as E20.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1161/CIRCULATIONAHA.108.806174" rel="noopener">Bernardi L, Porta C, Casucci G, et al. (2009). Dynamic interactions between musical, cardiovascular, and cerebral rhythms in humans. Circulation 119(25): 3171-3180</a></p>
+</section>
+<section class="entry" id="E15">
+<h3><span class="badge grade-A">E15</span> Unwind paced at 6 breaths a minute (in 4 s, out 6 s)</h3>
+<p class="meta">Grade A: a meta-analysis or a replicated finding Checked against the source.</p>
+<p><strong>Finding.</strong> Voluntary slow breathing (under 10 breaths a minute, mostly about 6) raises vagally mediated heart-rate variability: a medium effect while people are doing it, small effects just after one session and after a programme of sessions. Heart-rate oscillations are usually largest near 0.1 Hz (about 5.5-6 breaths a minute), varying by person.</p>
+<p><strong>Caveats.</strong> Risk of bias (RoB2) &quot;was high in 215 studies, with some concerns in 5 studies, and low in 1 study&quot;; every rated study for the during-practice effect was high risk, and there is no GRADE certainty rating. The authors: &quot;The main limitation is that the majority of studies were coded as having a high risk of bias&quot;; for the during-practice studies &quot;control and experimental conditions were often not randomized&quot;. Six a minute beating other slow rates is a subgroup comparison across studies, during practice only. The 4 s in / 6 s out pattern itself is not tested; the longer out-breath subgroup fits it. Resonance rate varies by person (lower in taller people and men). Higher HRV is a physiological marker, not a promise of feeling calmer. Related: HRV biofeedback reduced self-reported stress and anxiety (Goessl et al. 2017, 24 studies, g = 0.83; not read in full).</p>
+<p><strong>Why this grade.</strong> Provisional was &#39;A for breathing; C that music alone can pace it&#39;. The breathing part stays here, on a meta-analysis; the music part is E19. Kept at A after the full text (4 Dec 2026) for &quot;slow breathing raises HRV while you do it&quot;: a medium pooled effect over 71 studies reporting RMSSD. But nearly all included studies are at high risk of bias, and the effect afterwards is small, so a claim must say &quot;while&quot;, not &quot;lasting&quot;.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1016/j.neubiorev.2022.104711" rel="noopener">Laborde S, Allen MS, Borges U, et al. (2022). Effects of voluntary slow breathing on heart rate and heart rate variability: a systematic review and a meta-analysis. Neuroscience &amp; Biobehavioral Reviews 138: 104711; mechanism review: Lehrer PM, Gevirtz R (2014). Heart rate variability biofeedback: how and why does it work? Frontiers in Psychology 5: 756</a></p>
+</section>
+<section class="entry" id="E16">
+<h3><span class="badge grade-C">E16</span> Night Café: for creative work, not reading</h3>
+<p class="meta">Grade C: weak or indirect evidence Partly checked against the source.</p>
+<p><strong>Finding.</strong> Moderate (70 dB) ambient noise improved creative tasks compared with low (50 dB) noise; high (85 dB) noise hurt. The noise was reportedly multi-talker background (press releases; the paper is paywalled).</p>
+<p><strong>Caveats.</strong> One unreplicated paper; no direct replication found. The noise was reportedly everyday multi-talker noise, which Night Café excludes (decision 8), and 70 dB is loud. Reading was not tested, so &quot;not for reading&quot; rests on E01. Awada et al. 2022 (Sci Rep 12:14566, n = 39) found 45 dB white noise better than office ambience but 65 dB no better, which does not support &quot;louder is better&quot;.</p>
+<p><strong>Why this grade.</strong> Lowered from B: a single unreplicated paper whose noise (reportedly speech babble) is what the station leaves out, so it is only indirect support for a café room tone.</p>
+<p class="source"><strong>Source.</strong> <a href="https://academic.oup.com/jcr/article-abstract/39/4/784/1798283" rel="noopener">Mehta R, Zhu R, Cheema A (2012). Is noise always bad? Exploring the effects of ambient noise on creative cognition. Journal of Consumer Research 39(4): 784-799</a></p>
+</section>
+<section class="entry" id="E17">
+<h3><span class="badge grade-C">E17</span> Not used; possible later experiment</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> In one interaction, music with beta-range (about 16 Hz) amplitude modulation helped sustained attention more than other modulation rates for online listeners with more self-reported ADHD symptoms.</p>
+<p><strong>Caveats.</strong> Vendor-run: the first author is a Brain.fm employee with equity options, Brain.fm made the music, and the paper first declared no competing interests (corrected April 2026). Modulation was not isolated from tonality and instrumentation in experiments 1-3. No replication found.</p>
+<p><strong>Why this grade.</strong> Lowered from B: one vendor-run paper whose key result is a marginal subgroup interaction on self-reported symptoms.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11499863" rel="noopener">Woods KJP, Sampaio G, James T, et al. (2024). Rapid modulation in music supports attention in listeners with attentional difficulties. Communications Biology 7: 1376 (author corrections 2025 and 2026)</a></p>
+</section>
+<section class="entry" id="E18">
+<h3><span class="badge grade-B">E18</span> No sudden sounds: no pedal thumps, drum fills, crashes, cups or doors; slow attacks</h3>
+<p class="meta">Grade B: one or a few studies Partly checked against the source.</p>
+<p><strong>Finding.</strong> A single unexpected sound in an otherwise regular background disrupts short-term memory (the deviation effect), separately from the changing-state effect.</p>
+<p><strong>Caveats.</strong> The deviants were speech, never music. The effect can habituate: a voice-change effect shrank in the second half of a session (Littlefair et al. 2022, n about 190 online). Kattner et al. 2023 found a deviant voice did not reliably disrupt serial recall but did disrupt demanding arithmetic. No meta-analysis found.</p>
+<p><strong>Why this grade.</strong> New entry 3 Dec 2026 for the no-sudden-sounds rules; several lab studies, mixed replication, so B.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/17983312/" rel="noopener">Hughes RW, Vachon F, Jones DM (2007). Disruption of short-term memory by changing and deviant sounds: support for a duplex-mechanism account of auditory distraction. Journal of Experimental Psychology: Learning, Memory, and Cognition 33(6): 1050-1061</a></p>
+</section>
+<section class="entry" id="E19">
+<h3><span class="badge grade-C">E19</span> Unwind: music phrased to the breath</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> Ambient music that swelled in loudness at a slow rate (fixed 6 a minute, or matched to the listener) slowed breathing compared with a silent baseline, without any breathing instruction.</p>
+<p><strong>Caveats.</strong> Conference paper, small sample, and the silent baseline always came first (order confound). It shows slowing, not breathing at 6 a minute.</p>
+<p><strong>Why this grade.</strong> Split from E15&#39;s provisional note (&#39;C that music alone can pace it&#39;); this is the one study found.</p>
+<p class="source"><strong>Source.</strong> <a href="https://arxiv.org/abs/1907.08844" rel="noopener">Leslie G, Ghandeharioun A, Zhou D, Picard RW (2019). Engineering music to slow breathing and invite relaxed physiology. 8th International Conference on Affective Computing and Intelligent Interaction (ACII 2019)</a></p>
+</section>
+<section class="entry" id="E20">
+<h3><span class="badge grade-C">E20</span> Unwind: swells on a ~10 s cycle</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> Musical phrases about 10 s long (Verdi) entrained cardiovascular rhythms at about 0.1 Hz. The paper does not show that this calms: the authors say it might induce calm or receptiveness, or arousal.</p>
+<p><strong>Caveats.</strong> One study, sung opera, no outcome on mood or calm; the authors note averaging over-emphasises coherence.</p>
+<p><strong>Why this grade.</strong> Split from E14 (provisional B). Entrainment is shown, but not that it calms, in one study: C.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1161/CIRCULATIONAHA.108.806174" rel="noopener">Bernardi L, Porta C, Casucci G, et al. (2009). Dynamic interactions between musical, cardiovascular, and cerebral rhythms in humans. Circulation 119(25): 3171-3180</a></p>
+</section>
+<section class="entry" id="E21">
+<h3><span class="badge grade-C">E21</span> Background (E01): sound and digital reading</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> Distractions hurt comprehension in digital reading (g = -0.64); music alone g = -0.82. The type of distraction did not significantly moderate the effect (p = .076). Lyrics were not coded.</p>
+<p><strong>Caveats.</strong> Lyrics not coded: no moderator separates instrumental music from songs. No pre-registration and no risk-of-bias tool; I2 = 88.3%. Many internal inconsistencies: the abstract and discussion say the type of distraction and educational level moderate the effect, but the results find neither significant (p = .076; age p = .105); several counts differ between the text and Table 4; tau2&#39;s estimate lies below its own interval; the search dates and databases differ between sections. Corrected on 24 Nov 2025 (&quot;minor changes&quot;).</p>
+<p><strong>Why this grade.</strong> Checked against the full text on 9 Dec 2026 (round 8 task 12): low quality, and it cannot test the instrumental/lyrics split E01 rests on. C unchanged.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.3389/fpsyg.2025.1671214" rel="noopener">Shen Y (2025). Distractions in digital reading: a meta-analysis of attentional interference effects. Frontiers in Psychology 16: 1671214</a></p>
+</section>
+<section class="entry" id="E22">
+<h3><span class="badge grade-C">E22</span> Background (E01): lyrics and reading</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> Songs with lyrics lowered reading accuracy, most when the lyrics were in the same language as the text.</p>
+<p><strong>Caveats.</strong> No instrumental condition; one song, in its Mandarin and English versions. The statistics do not add up: error df of 87-88 where a 2 x 3 design with 90 people has 84, post hoc t values over 100 with 15 per cell, and one cell below chance on true/false items.</p>
+<p><strong>Why this grade.</strong> Checked against the full text on 9 Dec 2026 (round 8 task 12): supports the lyrics half of E01 weakly. C unchanged.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.3389/fpsyg.2024.1363562" rel="noopener">Sun Y, Sun C, Li C, Shao X, Liu Q, Liu H (2024). Impact of background music on reading comprehension: influence of lyrics language and study habits. Frontiers in Psychology 15: 1363562 (corrigendum 10.3389/fpsyg.2024.1464178 changes only the corresponding author)</a></p>
+</section>
+<section class="entry" id="E23">
+<h3><span class="badge grade-C">E23</span> Background: instrumental music and verbal tasks</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> Instrumental classical music did not change accuracy on word-pair judgements against a nature-sound control; familiar music made responses slightly faster, and unfamiliar music raised mind wandering against the control.</p>
+<p><strong>Caveats.</strong> Word-pair judgements, not reading; the control was nature sound, not silence; the title overstates the result.</p>
+<p><strong>Why this grade.</strong> Checked against the full text on 9 Dec 2026 (round 8 task 12): the first reading&#39;s 160 ms is 156 ms, and the mind-wandering OR is against the control, not familiar music. C unchanged.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.3390/brainsci15050482" rel="noopener">Bidelman GM, Feng S (2025). Familiar music reduces mind wandering and boosts behavioral performance during lexical semantic processing. Brain Sciences 15(5): 482</a></p>
+</section>
+<section class="entry" id="E24">
+<h3><span class="badge grade-C">E24</span> Background (X01): &#39;focus music&#39; and attention</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> &#39;Work flow&#39; music (a moderately fast tempo, clear pulse) improved mood and processing speed over the task; &#39;deep focus&#39; instrumental music changed neither. No audio condition changed accuracy on a flanker task.</p>
+<p><strong>Caveats.</strong> Funded by a grant from the company that supplied the work-flow tracks (Spiritune, by the paper&#39;s reference 55); two authors advise that company and helped write its guidelines. Deep focus&#39;s tempo is in a table we could not read (an image), so the first reading&#39;s 70 BPM is not confirmed. One interaction is misreported (F = 6.81 with p = .65).</p>
+<p><strong>Why this grade.</strong> Checked against the full text on 9 Dec 2026 (round 8 task 12). Consistent with X01: no focus claim. C unchanged.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1371/journal.pone.0316047" rel="noopener">Orpella J, Bowling DL, Tomaino C, Ripolles P (2025). Effects of music advertised to support focus on mood and processing speed. PLoS One 20(2): e0316047</a></p>
+</section>
+<section class="entry" id="E25">
+<h3><span class="badge grade-B">E25</span> Background (E17): noise and attention in ADHD</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Brief white or pink noise helped performance on lab attention tasks a little in people with ADHD or high ADHD symptoms (g = 0.25) and hurt it a little in people without (g about -0.21, statistically significant).</p>
+<p><strong>Caveats.</strong> White and pink noise only (no brown, nothing modulated, no music), a few minutes each, at levels not reported; lab tasks (go/no-go, span, CPT, visual search) plus one reading and writing study; no study blinded; mostly children. The conclusion&#39;s sentence on people without ADHD contradicts its own results; the results and abstract (a small cost) are what we use.</p>
+<p><strong>Why this grade.</strong> Verified 9 Dec 2026 against the full text (PMC author manuscript, references 57-64 not read). Kept at B: a careful meta-analysis, but small, unblinded, mostly children and about plain noise, so it does not reach music or beta-rate modulation (E17). It does show a small, significant cost for listeners without ADHD, which is why C3 must look for harm (research/pilot-candidates.md).</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11283987" rel="noopener">Nigg JT, Bruton A, Kozlowski MB, Johnstone JM, Karalunas SL (2024). Systematic review and meta-analysis: Do white noise and pink noise help with attention in attention-deficit/hyperactivity disorder? Journal of the American Academy of Child and Adolescent Psychiatry 63(8): 778-788</a></p>
+</section>
+<section class="entry" id="E26">
+<h3><span class="badge grade-C">E26</span> Background (E08, E09): nature sounds and stress</h3>
+<p class="meta">Grade C: weak or indirect evidence Partly checked against the source.</p>
+<p><strong>Finding.</strong> Against a quiet environment, nature sounds differed on heart rate, blood pressure and breathing rate, but not on perceived stress, mean arterial pressure or blood oxygen. The authors call the evidence slightly inconsistent.</p>
+<p><strong>Caveats.</strong> Abstract only: no free full text found (Europe PMC: not open access; the publisher&#39;s page refused the request). Direction given only overall.</p>
+<p><strong>Why this grade.</strong> Re-read on 9 Dec 2026 (round 8 task 12), abstract only: physiology only, no perceived-stress effect. Supports keeping rain claim-free (decision 7). n not confirmed, so partly verified.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1080/10253890.2024.2402519" rel="noopener">Fan L, Baharum MR (2024). The effect of exposure to natural sounds on stress reduction: a systematic review and meta-analysis. Stress 27(1): 2402519</a></p>
+</section>
+<section class="entry" id="E27">
+<h3><span class="badge grade-C">E27</span> Background (E08, E09): nature sounds and recovery</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> Natural sounds lowered heart rate and blood pressure and reduced anxiety; on cognition no consistent conclusion was reached.</p>
+<p><strong>Caveats.</strong> Abstract only (subscription; no free copy). Significant heterogeneity, with no subgroup analysis or meta-regression; two databases (Web of Science, ScienceDirect); implausibly large blood-pressure effects.</p>
+<p><strong>Why this grade.</strong> Re-read on 9 Dec 2026 (round 8 task 12): citation, design, n and finding confirmed on the abstract; no free full text. C unchanged.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1016/j.scitotenv.2024.171052" rel="noopener">Zhu R, Yuan L, Pan Y, Wang Y, Xiu D, Liu W (2024). Effects of natural sound exposure on health recovery: a systematic review and meta-analysis. Science of the Total Environment 921: 171052</a></p>
+</section>
+<section class="entry" id="E28">
+<h3><span class="badge grade-C">E28</span> Background (E08, E09; decision 7): forest sound with rain</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> A forest soundscape (bird song, running water, wind and rainfall) improved mood and restoration against an industrial soundscape in both experiments, and cognition in the crossover only. It did not change physiological stress markers (diastolic blood pressure, cortisol) or salivary IgA; systolic blood pressure fell more after the industrial sounds in the RCT.</p>
+<p><strong>Caveats.</strong> Levels deliberately not matched (-41.3 against -13.3 LUFS integrated); no neutral control. The abstract overstates cognition, and says no blood-pressure difference where the RCT&#39;s systolic result differs.</p>
+<p><strong>Why this grade.</strong> Checked against the full text on 9 Dec 2026 (round 8 task 12): cognition improved in the crossover only. Supports making no stress-recovery claim for rain (decision 7). C unchanged.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1038/s41598-025-11469-x" rel="noopener">Longman DP, Van Hedger SC, McEwan K, et al. (2025). Forest soundscapes improve mood, restoration and cognition, but not physiological stress or immunity, relative to industrial soundscapes. Scientific Reports 15: 33967</a></p>
+</section>
+<section class="entry" id="E29">
+<h3><span class="badge grade-C">E29</span> Background (decision 8): a café soundscape with indistinct speech</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> A nature soundscape (with sparse music in it) raised RMSSD very slightly and self-reported comfort against a calm coffee-shop soundscape, which had indistinct speech in it.</p>
+<p><strong>Caveats.</strong> Two authors founded the company that made the nature soundscape (Olo Space). The minimalistic music and guitar melody in it are a confound. The abstract calls the café recording free of discernible speech, the methods &quot;indistinct spoken language&quot;. No correction for the many outcomes (RMSSD primary, the rest exploratory).</p>
+<p><strong>Why this grade.</strong> Checked against the full text on 9 Dec 2026 (round 8 task 12): 10 minutes, not 30. Consistent with decision 8 (no chatter in the café). C unchanged.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1111/psyp.14760" rel="noopener">Kumpulainen S, Esmaeilzadeh S, Pesonen M, Brazao C, Pesola AJ (2025). Enhancing psychophysiological well-being through nature-based soundscapes: an examination of heart rate variability in a cross-over study. Psychophysiology 62(1): e14760</a></p>
+</section>
+<section class="entry" id="E30">
+<h3><span class="badge grade-B">E30</span> Background (E15): slow-paced breathing</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Slow-paced breathing raised HRV a lot while people did it (RMSSD SMD 1.11) and less afterwards (0.37). After a session, heart rate and systolic blood pressure were a little lower; the drop in negative emotion, mostly perceived stress, was marginal (p = .06).</p>
+<p><strong>Caveats.</strong> Mostly lab sessions and pre-post designs; high heterogeneity; little long-term evidence (blood pressure in prehypertensive samples only). The authors note that outcomes measured during the breathing differ from those after. No adverse effects are reported or assessed.</p>
+<p><strong>Why this grade.</strong> Verified 9 Dec 2026 against the full text (open access). Kept at B: a meta-analysis that agrees with E15 (A), but with few RCTs and high heterogeneity. It is independent support for the claim&#39;s &#39;while&#39;: the effect is large during slow breathing and smaller after.</p>
+<p class="source"><strong>Source.</strong> <a href="https://link.springer.com/article/10.1007/s12671-023-02294-2" rel="noopener">Shao R, Man ISC, Lee TMC (2024). The effect of slow-paced breathing on cardiovascular and emotion functions: a meta-analysis and systematic review. Mindfulness 15(1): 1-18</a></p>
+</section>
+<section class="entry" id="E31">
+<h3><span class="badge grade-C">E31</span> Background (E15; Unwind): 6 breaths a minute against other patterns</h3>
+<p class="meta">Grade C: weak or indirect evidence Partly checked against the source.</p>
+<p><strong>Finding.</strong> Breathing at 6 a minute, with a 4:6 or a 5:5 in-to-out ratio, raised HRV more than square or 4-7-8 breathing, with no meaningful change in mood or blood pressure in any condition, and caused mild over-breathing (lower end-tidal CO2).</p>
+<p><strong>Caveats.</strong> Abstract only: the full text is not free to read (checked 9 Dec 2026). Single session, students. The abstract does not separate the 4:6 and 5:5 conditions or report symptoms.</p>
+<p><strong>Why this grade.</strong> Partly verified 9 Dec 2026: the citation, design, n and direction confirmed on the publisher&#39;s abstract; the effect sizes, the CO2 drop and any symptoms are behind the paywall. One single-session study, so C. Its 4:6 condition is Unwind&#39;s own pattern. The mild over-breathing is the reason for the proposed safety line (A6), a precaution and a design choice.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1007/s10484-025-09688-z" rel="noopener">Marchant J, Khazan I, Cressman M, Steffen P (2025). Comparing the effects of square, 4-7-8, and 6 breaths-per-minute breathing conditions on heart rate variability, CO2 levels, and mood. Applied Psychophysiology and Biofeedback 50(2): 261-276</a></p>
+</section>
+<section class="entry" id="E32">
+<h3><span class="badge grade-C">E32</span> Background (Unwind&#39;s 4 s in, 6 s out)</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> At 6 breaths a minute, a 1:2 inhale-to-exhale ratio did not raise HRV more than 1:1, in a study and its replication.</p>
+<p><strong>Caveats.</strong> Powered only for large effects (d about 1: 10 participants for 80%). Fixed 6 bpm, not each person&#39;s resonance frequency; only two ratios; how closely people followed the pacer was not measured; participants had 5-6 weeks of 1:1 training first; no CO2 or comfort measure. HF not reported (invalid at 6 bpm).</p>
+<p><strong>Why this grade.</strong> Verified 9 Dec 2026 against the full text (PMC11310264). Kept at C: small and powered for large effects only. Unwind&#39;s longer out-breath has no HRV advantage here: its 4:6 ratio rests on design choice, not on HRV evidence.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11310264" rel="noopener">Meehan ZM, Shaffer F (2024). Do longer exhalations increase HRV during slow-paced breathing? Applied Psychophysiology and Biofeedback 49(3): 407-417</a></p>
+</section>
+<section class="entry" id="E33">
+<h3><span class="badge grade-C">E33</span> Background (E15): remote HRV biofeedback</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> Remote HRV biofeedback training raised HRV (SDNN) and lowered depression scores; the effects on stress and anxiety were not significant.</p>
+<p><strong>Caveats.</strong> Biofeedback training, not plain paced breathing. Confidence intervals are printed larger value first. Only one study at low risk of bias; dropout favoured the control groups; Egger tests suggest publication bias for stress and anxiety; several counts disagree between sections.</p>
+<p><strong>Why this grade.</strong> Checked against the full text on 9 Dec 2026 (round 8 task 12). Supports making no stress claim (decision 2). C unchanged.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1007/s10484-025-09750-w" rel="noopener">Vann-Adibe S, Tsui HKH, Zhou HQ, Ciren Z, Li C, Cha SKW (2025 online; 2026 issue). Efficacy and methodology of remote heart rate variability biofeedback interventions for mental health: a systematic review and meta-analysis. Applied Psychophysiology and Biofeedback 51(3): 441-452</a></p>
+</section>
+<section class="entry" id="E34">
+<h3><span class="badge grade-A">E34</span> Break nudge in the app (off by default): after 50 minutes of Work or Read, offer a short Unwind</h3>
+<p class="meta">Grade A: a meta-analysis or a replicated finding Checked against the source.</p>
+<p><strong>Finding.</strong> Micro-breaks (any short pause in a task, up to 10 minutes) raised self-reported vigour and lowered self-reported fatigue right after the break, with small effects. They had no significant effect on performance overall; longer breaks went with better performance, and on cognitively demanding tasks there was no effect at all.</p>
+<p><strong>Caveats.</strong> Risk of bias &quot;somewhat unclear&quot;: only 4 of 22 samples at low risk, and 13 did not state how they randomised. Vigour and fatigue were all self-reported. Only two aspects of well-being were pooled (not anxiety or tension), and the studies predate the pandemic. Break activities were mixed (cognitive, physical, relaxing, or two combined), so what was done in the break could not be tested; paced breathing is not mentioned in the body text. Time on task before the break was not tested either, so nothing here supports 50 minutes. The authors: &quot;micro-breaks do not seem to influence performance generally&quot;. Tables 1 to 5 are images and were not read; their key values are repeated in the text. The supplement describing each study (S1 File) was not read.</p>
+<p><strong>Why this grade.</strong> New on 9 Dec 2026 (app queue round 2 task 4b), from the full text. A for &quot;a short break of up to 10 minutes leaves people feeling more vigorous and less fatigued right after&quot;: a pooled effect over 9 samples each, the fatigue one with no heterogeneity. Graded for breaks in general: whether Unwind (music with paced breathing) as the break does this is not tested here (break activities could not be compared), so that part rests on E15 and on design choice. Never use it for performance or focus: the pooled effect on performance was not significant, and on cognitive tasks it was nil (X01). The 50 minutes before the nudge is a design choice.</p>
+<p class="source"><strong>Source.</strong> <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0272460" rel="noopener">Albulescu P, Macsinga I, Rusu A, Sulea C, Bodnaru A, Tulbure BT (2022). &quot;Give me a break!&quot; A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance. PLoS ONE 17(8): e0272460</a></p>
+</section>
+<section class="entry" id="E35">
+<h3><span class="badge grade-C">E35</span> Background (global.tone, lead_piano.lowpass_hz, task 5&#39;s felt variant): brightness and attack against rated arousal</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> In isolated instrument tones, brighter sounds (higher spectral centroid) were rated higher in energy arousal and in tension arousal. Gentler attacks went with higher tension, sharper attacks with more positive valence; within an instrument family attack predicted nothing. Energy arousal also rose with register.</p>
+<p><strong>Caveats.</strong> Isolated tones, not music and not piano; correlational (recorded tones, brightness and attack not manipulated); perceived (expressed) affect, not felt state or task performance; pitch height collinear with the spectral descriptors. The text and Table 5 disagree on one valence loading; the discussion and Tables 6-9 were read only in summary.</p>
+<p><strong>Why this grade.</strong> New on 9 Dec 2026 (music queue round 8, task 4). One good study, but graded for our stretch: from rated affect of single orchestral tones to a darker piano in background music. Supports the direction of global.tone (soft and dark), not any amount; the attack result is mixed, so a softer attack stays a design choice.</p>
+<p class="source"><strong>Source.</strong> <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.00153/full" rel="noopener">McAdams S, Douglas C, Vempala NN (2017). Perception and modeling of affective qualities of musical instrument sounds across pitch registers. Frontiers in Psychology 8: 153</a></p>
+</section>
+<section class="entry unverified" id="E36">
+<h3><span class="badge grade-C">E36</span> Background (task 5&#39;s felt variant): timbre and affect of isolated tones</h3>
+<p class="meta">Grade C: weak or indirect evidence Not yet checked against the source.</p>
+<p><strong>Finding.</strong> Energy arousal of isolated instrument tones went with high-frequency energy and attack slope (&quot;energetic sounds having sharper attacks and more dominant high frequency components&quot;); more low-frequency energy went with more positive valence.</p>
+<p><strong>Caveats.</strong> Known only from McAdams et al. 2017&#39;s introduction (E35). The repository PDF link is dead (404); the paper itself was not read.</p>
+<p><strong>Why this grade.</strong> First reading, unverified (9 Dec 2026, task 4). Isolated tones; secondhand.</p>
+<p class="source"><strong>Source.</strong> Eerola T, Ferrer R, Alluri V (2012). Timbre and affect dimensions: evidence from affect and similarity ratings and acoustic correlates of isolated instrument sounds. Music Perception 30(1): 49-70</p>
+</section>
+<section class="entry" id="E37">
+<h3><span class="badge grade-C">E37</span> Background (task 6&#39;s expressive variant): the shape of tender, calm expression</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> In the KTH performance rules, a phrase is &quot;typically slow/soft in the beginning, fast/loud in the middle and ends slow/soft&quot; (the Phrase arch rule). Tender playing is modelled as slow tempo, low sound level, legato, a small phrase arch, a small final ritardando and small punctuation; sad differs mainly by a large phrase arch.</p>
+<p><strong>Caveats.</strong> Qualitative: the overview gives no numeric rule quantities for the emotions. The emotion palettes come from the authors&#39; own work. It is about what a performance expresses, not about a listener&#39;s state or distraction.</p>
+<p><strong>Why this grade.</strong> New on 9 Dec 2026 (task 4), from the full text. Supports the shape of the expressive variant (small, legato, a small final ritardando); every amount is ours.</p>
+<p class="source"><strong>Source.</strong> <a href="http://ac-psych.org/index.php/en/issues/volume/2/issue/2" rel="noopener">Friberg A, Bresin R, Sundberg J (2006). Overview of the KTH rule system for musical performance. Advances in Cognitive Psychology 2(2-3): 145-161</a></p>
+</section>
+<section class="entry" id="E38">
+<h3><span class="badge grade-B">E38</span> Background (task 6&#39;s expressive variant): melody lead as velocity, not timing</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Pianists played the melody louder than the other voices; its ~20-30 ms lead at the strings is better explained by the piano action (a harder-struck hammer reaches the string sooner) than by a deliberate timing lead.</p>
+<p><strong>Caveats.</strong> Two romantic pieces, skilled pianists, one instrument. A sample player has no key travel, so the timing lead does not arise from velocity there.</p>
+<p><strong>Why this grade.</strong> New on 9 Dec 2026 (task 4), from the full text. Used only to build the variant: the melody lead is velocity (4-8 above the left hand), with no added timing offset.</p>
+<p class="source"><strong>Source.</strong> <a href="https://iwk.mdw.ac.at/goebl/papers/Goebl_JASA2001_melodyLead.pdf" rel="noopener">Goebl W (2001). Melody lead in piano performance: expressive device or artifact? Journal of the Acoustical Society of America 110(1): 563-572</a></p>
+</section>
+<section class="entry" id="E39">
+<h3><span class="badge grade-C">E39</span> Background (modes.work.tempo_bpm, task 7&#39;s work-calm): tempo moves arousal, mode moves mood</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> A slower version of the same piece lowered self-reported arousal; mode changed mood but not arousal, and tempo changed arousal but not mood.</p>
+<p><strong>Caveats.</strong> Small cells; one piece; a huge contrast (165 vs 60 bpm, x2.75). Our steps (76 to 70 BPM) are far smaller and at the slow end.</p>
+<p><strong>Why this grade.</strong> New on 9 Dec 2026 (task 4), from the full text. B as a study; graded C for our use, small tempo steps between slow tempi. Direction only.</p>
+<p class="source"><strong>Source.</strong> <a href="https://sites.utm.utoronto.ca/sites/sites.utm.utoronto.ca.glenn_website/files/download/Husain.pdf" rel="noopener">Husain G, Thompson WF, Schellenberg EG (2002). Effects of musical tempo and mode on arousal, mood, and spatial abilities. Music Perception 20(2): 151-171</a></p>
+</section>
+<section class="entry" id="E40">
+<h3><span class="badge grade-B">E40</span> Background (research, listening ratings): liked music is not less distracting, and ratings do not show the cost</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Liked music impaired serial recall more than disliked music, yet listeners rated the two as equally distracting; quiet was best.</p>
+<p><strong>Caveats.</strong> Both songs had vocals; serial recall, not reading; one liked song; small sample. Explained by the changing-state account (E04): the liked song had more acoustic variation.</p>
+<p><strong>Why this grade.</strong> New on 9 Dec 2026 (task 4), from the full text (a mirror copy). Used as a caution for reading our own ratings, not for any rule.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1002/acp.2826" rel="noopener">Perham N, Sykora M (2012). Disliked music can be better for performance than liked music. Applied Cognitive Psychology 26(4): 550-555</a></p>
+</section>
+<section class="entry" id="E41">
+<h3><span class="badge grade-B">E41</span> Background (modes.work, task 7): music costs complex tasks, and the person matters</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Instrumental music, whatever its complexity or volume, impaired a complex task (word-pair learning) against silence; complex music helped a simple vigilance task only for people low in preference for external stimulation.</p>
+<p><strong>Caveats.</strong> Lab tasks, students, one set of tracks; the complex version differed mainly by percussion. Word-pair learning, not reading or coding.</p>
+<p><strong>Why this grade.</strong> New on 9 Dec 2026 (task 4), from the full text (a mirror copy). Supports keeping Work and Read simple; never a focus claim (X01).</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1037/xap0000202" rel="noopener">Gonzalez MF, Aiello JR (2019). More than meets the ear: investigating how music affects cognitive task performance. Journal of Experimental Psychology: Applied 25(3): 431-444</a></p>
+</section>
+<section class="entry" id="E42">
+<h3><span class="badge grade-B">E42</span> Background (research, listening ratings): preferred music and task focus on an easy task</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> On a low-demand vigilance task, people&#39;s own preferred music (lyrics allowed) raised task-focus and lowered mind-wandering against silence, without changing reaction times.</p>
+<p><strong>Caveats.</strong> Low-demand task only; self-selected music (mostly pop, lyrics common); no arousal measure; the simple-effect tests pool blocks (df 199). Not reading.</p>
+<p><strong>Why this grade.</strong> New on 9 Dec 2026 (task 4), from the full text. For easy tasks only; never a focus claim (X01).</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8357712" rel="noopener">Kiss L, Linnell KJ (2021). The effect of preferred background music on task-focus in sustained attention. Psychological Research 85(6): 2313-2325</a></p>
+</section>
+<section class="entry unverified" id="E43">
+<h3><span class="badge grade-B">E43</span> Background (all stations): background music and cognitive tasks, a systematic review</h3>
+<p class="meta">Grade B: one or a few studies Not yet checked against the source.</p>
+<p><strong>Finding.</strong> Across 154 experiments, background music was generally detrimental for memory and language tasks, lyrics tended to be worse than instrumental music, and the cost fell on difficult (not easy) tasks and on introverts (not extraverts).</p>
+<p><strong>Caveats.</strong> Abstract only: the publisher refused automated access (403). Vote counting ignores effect sizes. Reading comprehension, tempo, loudness and preference not seen.</p>
+<p><strong>Why this grade.</strong> First reading, unverified (9 Dec 2026, task 4).</p>
+<p class="source"><strong>Source.</strong> <a href="https://livrepository.liverpool.ac.uk/3166444/" rel="noopener">Cheah Y, Wong HK, Spitzer M, Coutinho E (2022). Background music and cognitive task performance: a systematic review of task, music, and population impact. Music &amp; Science 5</a></p>
+</section>
+<section class="entry unverified" id="E44">
+<h3><span class="badge grade-C">E44</span> composers.dreamy2.voice_leading: spacing by register, smooth voices, at most three independent lines</h3>
+<p class="meta">Grade C: weak or indirect evidence Not yet checked against the source.</p>
+<p><strong>Finding.</strong> Huron derives the part-writing rules from auditory scene analysis, with the aim that concurrent parts are heard as independent streams. Chords are spaced to minimise masking (wider in the bass). Parallel motion fuses parts into one stream. Small pitch distances at slow tempi keep a voice one stream. Listeners struggle to track more than three concurrent streams.</p>
+<p><strong>Caveats.</strong> The primary sources were not read (paywalled); this rests on a book review. The principles explain how parts are kept apart for focused listening, not what distracts during a task. The ban on parallel fifths serves part independence; for a background texture, fusion means fewer streams.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026 (composer 2.0 research). Theory and corpus evidence, secondhand, and about part independence, not distraction: C.</p>
+<p class="source"><strong>Source.</strong> <a href="https://rpm-ns.pt/index.php/rpm/article/download/320/509/1069" rel="noopener">Huron D (2001). Tone and voice: a derivation of the rules of voice-leading from perceptual principles. Music Perception 19(1): 1-64; Huron D (2016). Voice Leading: The Science behind a Musical Art. MIT Press; as reviewed by Bernardes G (2017). Revista Portuguesa de Musicologia, nova série 4(1): 219-226</a></p>
+</section>
+<section class="entry unverified" id="E45">
+<h3><span class="badge grade-C">E45</span> composers.dreamy2.voice_leading: hold common tones, small steps; harmony_grammar: pedal points</h3>
+<p class="meta">Grade C: weak or indirect evidence Not yet checked against the source.</p>
+<p><strong>Finding.</strong> In irrelevant tone sequences, serial-recall disruption was small when the pitch change was small, rose as it grew, and fell again when the tones split into two unchanging streams. The degree of physical change within a stream was the main determinant of disruption. The changing-state cost did not fade over a session or over days.</p>
+<p><strong>Caveats.</strong> Neither primary paper was read. Serial recall with tones, not reading, and no music. The figure&#39;s numbers were not read. Extending it to per-voice motion in a pad is our reasoning.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026. Replicated in one lab for serial recall (B as lab work); graded C for the stretch to voice motion in background music.</p>
+<p class="source"><strong>Source.</strong> <a href="https://repository.royalholloway.ac.uk/items/2b09d38f-d927-3efc-ee14-d21dd80a9931/8/Jones_et_al_ICBEN_2008_.pdf" rel="noopener">Jones DM, Alford D, Bridges A, Tremblay S, Macken WJ (1999). Organizational factors in selective attention: the interplay of acoustic distinctiveness and auditory streaming in the irrelevant sound effect. JEP: Learning, Memory, and Cognition 25(2): 464-473; Jones DM, Alford D, Macken WJ, Banbury SP, Tremblay S (2000). Interference from degraded auditory stimuli: linear effects of changing-state in the irrelevant sequence. JASA 108(3): 1082-1088; as described in Jones DM, Hughes RW, Marsh JE, Macken WJ (2008). Varieties of auditory distraction. ICBEN 2008</a></p>
+</section>
+<section class="entry" id="E46">
+<h3><span class="badge grade-B">E46</span> composers.dreamy2.voice_leading: the pad&#39;s top voice holds or steps</h3>
+<p class="meta">Grade B: one or a few studies Partly checked against the source.</p>
+<p><strong>Finding.</strong> In two-voice music, pitch deviants in the higher voice drew a larger mismatch response than in the lower voice, in musicians and non-musicians; the high-voice superiority is present in infants and is predicted by peripheral auditory models.</p>
+<p><strong>Caveats.</strong> The 2014 review was read in full; Fujioka 2005 only through that review and its abstract. A preattentive neural encoding marker (MMN), not distraction during a task. Short lab stimuli.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026. Several ERP studies agree (B for salience); using it to keep the pad&#39;s top voice still is ours. 12 Dec 2026 (music queue round 17 task 5): the 2014 review read in full (author PDF); it confirms the finding, the bass-player result and the peripheral account. Fujioka 2005 still only through the review and the abstract, so partly verified. Grade unchanged.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/23916754/" rel="noopener">Fujioka T, Trainor LJ, Ross B, Kakigi R, Pantev C (2005). Automatic encoding of polyphonic melodies in musicians and nonmusicians. J Cogn Neurosci 17(10): 1578-1592; Trainor LJ, Marie C, Bruce IC, Bidelman GM (2014). Explaining the high voice superiority effect in polyphonic music. Hearing Research 308: 60-70</a></p>
+</section>
+<section class="entry" id="E47">
+<h3><span class="badge grade-B">E47</span> composers.dreamy2.harmony_grammar and voice_leading: mild colours only, no rough low intervals</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> A dissonant (inharmonic) version of a piano piece impaired a 2-back task more than its consonant version, with a spoken task (music in the other ear) and with a visual task; the consonant version was close to silence.</p>
+<p><strong>Caveats.</strong> Students, one piece. The dissonance was far harsher than add9 or maj7 colours, so it sets the direction, not a limit for mild extensions. A 2-back task, not reading. Read from a third-party mirror of the published PDF.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026, from the full text (mirror PDF). Two experiments, one piece, one lab: B.</p>
+<p class="source"><strong>Source.</strong> <a href="https://www.gwern.net/doc/music/music-distraction/2015-bonin.pdf" rel="noopener">Bonin T, Smilek D (2016; online 2015). Inharmonic music elicits more negative affect and interferes more with a concurrent cognitive task than does harmonic music. Attention, Perception, &amp; Psychophysics (volume and pages not confirmed)</a></p>
+</section>
+<section class="entry" id="E48">
+<h3><span class="badge grade-B">E48</span> composers.dreamy2.motifs: steps, leaps followed by reversal, registral return</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Listeners expect the next melody tone to be close in pitch (the smaller the interval, the more expected) and expect a change of direction after a large leap, with a return near the tone before (gap-fill). This two-factor model matched or beat Narmour&#39;s five-principle model with fewer predictors.</p>
+<p><strong>Caveats.</strong> Focused rating and singing tasks, not background listening. Says what is expected, not what distracts. The 1997 paper was not read.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026, from the 2002 full text. The expectancy model is replicated across data sets; B because its link to distraction rests on E50 and E51.</p>
+<p class="source"><strong>Source.</strong> <a href="https://sites.utm.utoronto.ca/sites/sites.utm.utoronto.ca.glenn_website/files/download/JEPGeneral.pdf" rel="noopener">Schellenberg EG (1997). Simplifying the implication-realization model of melodic expectancy. Music Perception 14(3): 295-318; Schellenberg EG, Adachi M, Purdy KT, McKinnon MC (2002). Expectancy in melody: tests of children and adults. JEP: General 131(4): 511-537</a></p>
+</section>
+<section class="entry" id="E49">
+<h3><span class="badge grade-B">E49</span> composers.dreamy2.motifs: check melodies with a surprise model; keep rhythm regular</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> A statistical-learning model&#39;s information content (IC) predicts listeners&#39; pitch expectations; high-IC passages went with higher subjective and physiological arousal and lower valence; in one follow-up the effect was stronger for rhythmic than for pitch predictability.</p>
+<p><strong>Caveats.</strong> A review by the model&#39;s author. Focused listening, not background. The memory result is from artificial tone sequences and needs replication with real music (the review says so). Egermann read as abstract only.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026, from the Pearce full text. Several studies, mostly one group: B. The rhythm result is a single study as reported.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6849749" rel="noopener">Pearce MT (2018). Statistical learning and probabilistic prediction in music cognition: mechanisms of stylistic enculturation. Annals of the New York Academy of Sciences 1423: 378-395; Egermann H, Pearce MT, Wiggins GA, McAdams S (2013). Probabilistic models of expectation violation predict psychophysiological emotional responses to live concert music. Cogn Affect Behav Neurosci 13(3): 533-553</a></p>
+</section>
+<section class="entry" id="E50">
+<h3><span class="badge grade-B">E50</span> composers.dreamy2.motifs: returns make a piece predictable, and predictable sound distracts less</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> Melodies learned over three hearings disrupted serial recall; an unexpected repeated-tone ending disrupted more than the expected melodic ending, though it had fewer local changes. Violating only general knowledge gave a small, transient effect that habituated.</p>
+<p><strong>Caveats.</strong> Serial recall, students, one lab. The expectation was for the specific melody (learned by repetition), not stylistic; Exp. 4 shows a violation of general knowledge is small and transient.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026, from the full text. Four experiments, one lab, serial recall: B. Using it for motif returns in long background pieces is our stretch.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3882218" rel="noopener">Röer JP, Bell R, Buchner A (2014). What determines auditory distraction? On the roles of local auditory changes and expectation violations. PLoS ONE 9(1): e84166</a></p>
+</section>
+<section class="entry" id="E51">
+<h3><span class="badge grade-B">E51</span> composers.dreamy2.motifs.work_forms: changes at regular, learnable points; never break the piece&#39;s own pattern</h3>
+<p class="meta">Grade B: one or a few studies Partly checked against the source.</p>
+<p><strong>Finding.</strong> Attention is captured when a learned expectation is violated, not by novelty: a voice change every five trials captured attention but the first, novel sequence did not; capture shrank as the changes became predictable and returned when that pattern broke.</p>
+<p><strong>Caveats.</strong> Speech and simple sounds, not music; serial recall and a classification task. Parmentier read as abstract only.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026. Two labs agree on expectation violation as the cause of capture: B. Applying it to section changes in music is ours.</p>
+<p class="source"><strong>Source.</strong> <a href="https://repository.royalholloway.ac.uk/items/00fe839e-32d4-b688-d168-f33dd5ad3c6c/10/Vachon_Hughes_Jones_2012_.pdf" rel="noopener">Vachon F, Hughes RW, Jones DM (2012). Broken expectations: violation of expectancies, not novelty, captures auditory attention. JEP: Learning, Memory, and Cognition 38(1): 164-177; Parmentier FBR, Elsley JV, Andrés P, Barceló F (2011). Why are auditory novels distracting? Contrasting the roles of novelty, violation of expectation and stimulus change. Cognition 119(3): 374-380</a></p>
+</section>
+<section class="entry unverified" id="E52">
+<h3><span class="badge grade-C">E52</span> composers.dreamy2.motifs and harmony_grammar: cap the maximum surprise; borrowed chords rare, none in Read</h3>
+<p class="meta">Grade C: weak or indirect evidence Not yet checked against the source.</p>
+<p><strong>Finding.</strong> Out-of-key and out-of-tune notes in unfamiliar melodies drew an early mismatch response that attention did not change, also while listeners were distracted from the sounds. Pitch mismatch responses were larger in a simple, repetitive (low-entropy) context than in varied melodies.</p>
+<p><strong>Caveats.</strong> Abstracts only. Neural markers, not task performance; short lab sequences. That a stronger MMN means more distraction is our inference.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026. Two good studies of neural markers; C for the stretch to distraction during work or reading.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/31323458/" rel="noopener">Brattico E, Tervaniemi M, Näätänen R, Peretz I (2006). Musical scale properties are automatically processed in the human auditory cortex. Brain Research 1117: 162-174; Quiroga-Martinez DR, Hansen NC, Højlund A, Pearce MT, Brattico E, Vuust P (2019). Reduced prediction error responses in high- as compared to low-uncertainty musical contexts. Cortex 120: 181-200</a></p>
+</section>
+<section class="entry" id="E53">
+<h3><span class="badge grade-B">E53</span> Background (composers.dreamy2.motifs): liking peaks at moderate predictability</h3>
+<p class="meta">Grade B: one or a few studies Partly checked against the source.</p>
+<p><strong>Finding.</strong> Liking of real music followed quadratic functions of information content and entropy, preferring intermediate complexity; repeating the excerpts lowered liking. Chords were most pleasant when surprising in a certain context or expected in an uncertain one.</p>
+<p><strong>Caveats.</strong> Gold read in full: Study 1 used 55 monophonic 30-s MIDI excerpts played on a synthesised flute, rated after each, with an orthogonal timbre-change task; Study 2 used 12 excerpts rated continuously. The authors say the simple end of the complexity range was undersampled and their samples were low in musical sophistication (about the 30th percentile). Focused listening, liking only: no distraction measure. Cheung read as abstract only (the journal and the repository refused automated access).</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026. Two studies plus a replication: B for liking in focused listening. Pulls against minimal surprise; for us a design choice for quality. 12 Dec 2026 (music queue round 17 task 5): Gold read in full; it confirms the entry, with a weaker quadratic result in Study 2 than the abstract suggests. Cheung still abstract only, so partly verified. Grade unchanged.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/31636112/" rel="noopener">Gold BP, Pearce MT, Mas-Herrero E, Dagher A, Zatorre RJ (2019). Predictability and uncertainty in the pleasure of music: a reward for learning? J Neurosci 39(47): 9397-9409; Cheung VKM, Harrison PMC, Meyer L, Pearce MT, Haynes JD, Koelsch S (2019). Uncertainty and surprise jointly predict musical pleasure and amygdala, hippocampus, and auditory cortex activity. Current Biology 29(23): 4084-4092</a></p>
+</section>
+<section class="entry" id="E54">
+<h3><span class="badge grade-B">E54</span> composers.dreamy2.motifs: repetition in the background raises liking</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> After incidental (background) listening, liking rose steadily with the number of exposures; after focused listening it rose and then fell (satiation), most for rich, real music.</p>
+<p><strong>Caveats.</strong> Single sessions, brief excerpts, students; liking, not distraction. Incidental here means a dichotic listening task, not reading or work.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026, from the Szpunar full text. Two papers, one lab, the same pattern: B.</p>
+<p class="source"><strong>Source.</strong> <a href="https://sites.utm.utoronto.ca/sites/sites.utm.utoronto.ca.glenn_website/files/download/Szpunar.pdf" rel="noopener">Szpunar KK, Schellenberg EG, Pliner P (2004). Liking and memory for musical stimuli as a function of exposure. JEP: Learning, Memory, and Cognition 30(2): 370-381; Schellenberg EG, Peretz I, Vieillard S (2008). Liking for happy- and sad-sounding music: effects of exposure. Cognition and Emotion 22(2): 218-237</a></p>
+</section>
+<section class="entry" id="E55">
+<h3><span class="badge grade-C">E55</span> Background (composers.dreamy2.motifs): repeated listening and complexity</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> Liking rose with repeated listening over four weeks at all four levels of complexity, with no inverted U; familiarity with similar music was the strongest predictor of liking.</p>
+<p><strong>Caveats.</strong> Small convenience sample; uncontrolled listening situations; excerpts from the authors&#39; collections; complexity judged by experts; low power for a complexity effect.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026, from the full text. One small, uncontrolled study, liking only: C.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5374342" rel="noopener">Madison G, Schiölde G (2017). Repeated listening increases the liking for music regardless of its complexity: implications for the appreciation and aesthetics of music. Frontiers in Neuroscience 11: 147</a></p>
+</section>
+<section class="entry unverified" id="E56">
+<h3><span class="badge grade-C">E56</span> composers.dreamy2.motifs: few distinct motifs, reused</h3>
+<p class="meta">Grade C: weak or indirect evidence Not yet checked against the source.</p>
+<p><strong>Finding.</strong> Disruption of serial recall rose not only from one to two distinct distractor tokens but also from two to eight, for one-syllable words and for brief instrumental sounds.</p>
+<p><strong>Caveats.</strong> Abstract only. Brief isolated sounds, serial recall. A motif is not a token; the link to motif count is our analogy.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026. B as lab work; C for the stretch from token sets to motif reuse.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/30265053/" rel="noopener">Bell R, Röer JP, Lang AG, Buchner A (2019). Reassessing the token set size effect on serial recall: implications for theories of auditory distraction. JEP: Learning, Memory, and Cognition 45(8): 1432-1440</a></p>
+</section>
+<section class="entry" id="E57">
+<h3><span class="badge grade-B">E57</span> composers.dreamy2.harmony_grammar: a closed chord grammar with no surprise chords</h3>
+<p class="meta">Grade B: one or a few studies Checked against the source.</p>
+<p><strong>Finding.</strong> More unexpected chords raised rated tension and skin conductance, in Bach chorales and in piano sonatas, and drew an early anterior negativity in the EEG.</p>
+<p><strong>Caveats.</strong> Steinbeis: the continuous emotionality ratings did not rise (tension and the end-of-piece rating did); the very unexpected chord was a Neapolitan sixth, with the melody changed to fit; MIDI played without expression; in the physiological part each version was heard six times, with a length-judgement task to keep attention. Koelsch&#39;s listeners watched for timbre changes. Attended listening, no reading or work task; one lab; small samples.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026. Two studies, one lab: B that surprise chords are small arousal events; using it for a background grammar is ours. 12 Dec 2026 (music queue round 17 task 5): Steinbeis read in full (the author&#39;s in-press manuscript); it confirms the entry, so verified. Grade unchanged.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2435625" rel="noopener">Steinbeis N, Koelsch S, Sloboda JA (2006). The role of harmonic expectancy violations in musical emotions: evidence from subjective, physiological, and neural responses. J Cogn Neurosci 18(8): 1380-1393; Koelsch S, Kilches S, Steinbeis N, Schelinski S (2008). Effects of unexpected chords and of performer&#39;s expression on brain responses and electrodermal activity. PLoS ONE 3(7): e2631</a></p>
+</section>
+<section class="entry" id="E58">
+<h3><span class="badge grade-C">E58</span> composers.dreamy2.dynamics_plan: keep arousal low and flat on Work and Read</h3>
+<p class="meta">Grade C: weak or indirect evidence Checked against the source.</p>
+<p><strong>Finding.</strong> In a survey, people listened to music least while reading and studying, and those who did chose mostly instrumental music, to calm down; for driving and monotonous tasks they chose vocal music to feel energised. In a lab study, preferred background music raised pupil-indexed arousal during an easy vigilance task.</p>
+<p><strong>Caveats.</strong> The survey is self-report about habits, not performance. The pupil study used an easy task and self-chosen music (mostly with vocals); the mediation analysis was exploratory. The inverted-U arousal account is the authors&#39; framing, not tested here.</p>
+<p><strong>Why this grade.</strong> New 11 Dec 2026, from both full texts. A survey and one easy-task study: C for keeping Work and Read low in arousal. Never a focus claim (X01).</p>
+<p class="source"><strong>Source.</strong> <a href="https://research.gold.ac.uk/id/eprint/31753/1/03057356221089017.pdf" rel="noopener">Kiss L, Linnell KJ (2023). Making sense of background music listening habits: an arousal and task-complexity account. Psychology of Music 51(1): 89-106; Kiss L, Szikora B, Linnell KJ (2024). Music in the eye of the beholder: a pupillometric study on preferred background music, attentional state, and arousal. Psychological Research 88(5): 1616-1628</a></p>
+</section>
+<h2 id="left-out">Tested and not supported: left out</h2>
+<p>These were tested and the evidence does not support them, so the music doesn't use them and we don't claim them.</p>
+<section class="entry" id="X01">
+<h3><span class="badge grade-X">X01</span> Never claim &#39;boosts focus&#39;</h3>
+<p class="meta">Grade X: tested and not supported, so it is left out Checked against the source.</p>
+<p><strong>Finding.</strong> Across studies, background music had no overall effect (r = .03) because specific effects average out: it hurt reading (r = -.11) and, slightly, memory, and helped mood and sport.</p>
+<p><strong>Caveats.</strong> Adults only, studies before 2008; lyrical and instrumental music not separated. The overall null pools all outcomes, not only performance.</p>
+<p class="source"><strong>Source.</strong> <a href="https://doi.org/10.1177/0305735610376261" rel="noopener">Kämpfe J, Sedlmeier P, Renkewitz F (2011). The impact of background music on adult listeners: a meta-analysis. Psychology of Music 39(4): 424-448</a></p>
+</section>
+<section class="entry" id="X02">
+<h3><span class="badge grade-X">X02</span> No binaural beats</h3>
+<p class="meta">Grade X: tested and not supported, so it is left out Checked against the source.</p>
+<p><strong>Finding.</strong> EEG studies do not show that brainwaves reliably follow binaural beats: 5 of 14 studies supported entrainment, 8 contradicted it and 1 was mixed.</p>
+<p><strong>Caveats.</strong> This X is for the entrainment claim. Behavioural meta-analyses point the other way: Garcia-Argibay et al. 2019 (Psychological Research 83:357-372, 22 studies) report g = 0.45 on memory, attention, anxiety and pain, and Basu &amp; Banerjee 2023 (Psychological Research 87:951-963, 15 studies) g = 0.40 on memory and attention, both from small, weak studies (abstracts only). So leaving binaural beats out is also our product choice: they need headphones and the evidence is low quality and hype-prone.</p>
+<p class="source"><strong>Source.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10198548" rel="noopener">Ingendoh RM, Posny ES, Heine A (2023). Binaural beats to entrain the brain? A systematic review of the effects of binaural beat stimulation on brain oscillatory activity, and the implications for psychological research and intervention. PLOS ONE 18(5): e0286023</a></p>
+</section>
+<section class="entry" id="X03">
+<h3><span class="badge grade-X">X03</span> No 432 Hz or solfeggio tuning</h3>
+<p class="meta">Grade X: tested and not supported, so it is left out Checked against the source.</p>
+<p><strong>Finding.</strong> Little scientific support. Where 432 Hz and 440 Hz tuning were compared directly the results were mostly null, and the positive findings come from tiny, unreplicated pilots. No study supports solfeggio frequencies.</p>
+<p><strong>Caveats.</strong> No systematic review of 432 Hz found. The explainer&#39;s author runs a music app (MoodyTunes); the primary studies were checked separately.</p>
+<p class="source"><strong>Source.</strong> <a href="https://theconversation.com/does-432hz-tuning-improve-your-wellbeing-a-music-psychologist-unpacks-the-evidence-279759" rel="noopener">Garrido S (2026). Does 432Hz tuning improve your wellbeing? A music psychologist unpacks the evidence. The Conversation, 7 May 2026. Primary pilots: Calamassi &amp; Pomponi 2019, Explore 15(4): 283-290 (n = 33); Aravena et al. 2020, J Appl Oral Sci 28 (n = 42); Hohneck et al. 2025, BMC Complement Med Ther 25 (n = 43); solfeggio: Akimoto et al. 2018, Health 10(9): 1159-1170 (n = 9)</a></p>
+</section>
+<section class="entry" id="X04">
+<h3><span class="badge grade-X">X04</span> No &#39;X% less anxiety&#39; claims</h3>
+<p class="meta">Grade X: tested and not supported, so it is left out Checked against the source.</p>
+<p><strong>Finding.</strong> The &#39;most relaxing song&#39; claim for Marconi Union&#39;s &#39;Weightless&#39; comes from a commercial test of 20 women commissioned by Radox Spa, with no statistical tests and no journal publication. The &#39;65% less anxiety&#39; figure is not in the report; it appeared in press coverage.</p>
+<p><strong>Caveats.</strong> Our table said 40 people and cited a news page (psychiatrist.com, which returned 403). The track and the test were both commissioned by the brand.</p>
+<p class="source"><strong>Source.</strong> <a href="https://www.britishacademyofsoundtherapy.com/wp-content/uploads/2019/10/Mindlab-Report-Weightless-Radox-Spa.pdf" rel="noopener">Mindlab International (about 2011). A study investigating the relaxation effects of the music track Weightless by Marconi Union in consultation with Lyz Cooper. Report for Radox Spa / Mischief PR</a></p>
+</section>
+<footer><p>Spec 0.60.0. The rules and the evidence are published in full, including the findings that don't go our way.</p></footer>
+</main>
+</body>
+</html>
